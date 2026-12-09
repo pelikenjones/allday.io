@@ -96,7 +96,6 @@
 
     & > div {
       max-width: calc(600px - var(--space-base) * 2);
-      min-width: 0;
       display: flex;
       flex-direction: column;
     }
@@ -106,6 +105,10 @@
   @media (min-width: 48em) and (max-width: 61.99em) {
     & .container {
       padding: var(--space-base);
+
+      & > div {
+        min-width: 0;
+      }
     }
 
     & .title {
