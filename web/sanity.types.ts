@@ -679,17 +679,681 @@ export type AllSanitySchemaTypes =
   | SanityImageAsset
   | Geopoint
 
-// Source: ../web/src/app/page.tsx
+// Source: ../web/src/sanity/queries.ts
 // Variable: settingsQuery
-// Query: *[_type == "siteSettings"][0]{"title": globalSeo.title}
-export type SettingsQueryResult = {
+// Query: *[_id == "siteSettings"][0]{    navLinks[]->{      _id,      title,      "slug": slug.current,        "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  )    },    socialMediaHandle  }
+export type SettingsQueryResult =
+  | {
+      navLinks: null
+      socialMediaHandle: null
+    }
+  | {
+      navLinks: Array<{
+        _id: string
+        title: string | null
+        slug: string | null
+        href: string | "/" | null
+      }> | null
+      socialMediaHandle: SocialMediaHandles | null
+    }
+  | null
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: homePageQuery
+// Query: *[_id == "siteSettings"][0].homePage->{      _id,  _type,  title,  "slug": slug.current,  _type == "caseStudy" => {    "color": color.hex  },  blocks[]{    ...  }  }
+export type HomePageQueryResult = {
+  _id: string
+  _type: "page"
   title: string | null
+  slug: string | null
+  blocks: Array<
+    | {
+        _key: string
+        _type: "banner1"
+        headingBlock?: HeadingBlock
+        description?: string
+        button?: Button
+      }
+    | {
+        _key: string
+        _type: "banner2"
+        headingBlock?: HeadingBlock
+        description?: string
+        button?: Button
+      }
+    | {
+        _key: string
+        _type: "buttonsBlock"
+        headingBlock?: HeadingBlock
+        buttons?: Array<
+          {
+            _key: string
+          } & Button
+        >
+        isDark?: boolean
+      }
+    | {
+        _key: string
+        _type: "caseStudiesBlock"
+        layout?: "fullBlock" | "row"
+        headingBlock?: HeadingBlock
+        caseStudies?: Array<
+          {
+            _key: string
+          } & CaseStudyReference
+        >
+        button?: Button
+        isDark?: boolean
+      }
+    | {
+        _key: string
+        _type: "formContact"
+        text?: string
+        redirectLocation?: Slug
+        sidebarText?: RichText
+      }
+    | {
+        _key: string
+        _type: "gallery"
+        title?: string
+        image?: Array<
+          {
+            _key: string
+          } & ImageWithAlt
+        >
+      }
+    | {
+        _key: string
+        _type: "heroBasic"
+        headingBlock?: HeadingBlock
+        text?: RichText
+        image?: ImageWithAlt
+        imagePosition?: "center" | "fullSpan" | "left" | "right"
+        isDark?: boolean
+      }
+    | {
+        _key: string
+        _type: "heroHome"
+        bigText?: string
+        rotatingText?: Array<string>
+        timeOnSlide?: number
+        text?: RichText
+        imageLeft?: ImageWithAlt
+        button?: Button
+      }
+    | {
+        _key: string
+        _type: "logoGrid"
+        headingBlock?: HeadingBlock
+        logos?: Array<
+          {
+            _key: string
+          } & Logo
+        >
+        columns?: number
+        rows?: number
+        convertToBW?: boolean
+        isDark?: boolean
+        button?: Button
+      }
+    | {
+        _key: string
+        _type: "reviewsBlock"
+        reviews?: Array<
+          {
+            _key: string
+          } & Review
+        >
+        button?: Button
+      }
+    | {
+        _key: string
+        _type: "servicesBlock"
+        headingBlock?: HeadingBlock
+        services?: Array<
+          {
+            _key: string
+          } & ServiceReference
+        >
+        button?: Button
+      }
+    | {
+        _key: string
+        _type: "steps"
+        headingBlock?: HeadingBlock
+        steps?: Array<
+          {
+            _key: string
+          } & Step
+        >
+        isDark?: boolean
+        isActive?: boolean
+      }
+    | {
+        _key: string
+        _type: "textBlockQuarters"
+        heading?: string
+        text?: RichText
+        isDark?: boolean
+      }
+    | {
+        _key: string
+        _type: "textBlockWithImage"
+        text?: RichText
+        image?: ImageWithAlt
+        video?: Youtube
+        imagePosition?: "center" | "fullSpan" | "left" | "right"
+        isDark?: boolean
+      }
+    | {
+        _key: string
+        _type: "twoPanelText"
+        headingBlock?: HeadingBlock
+        leftText?: RichText
+        rightText?: RichText
+        isDark?: boolean
+      }
+  > | null
 } | null
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: pageQuery
+// Query: *[_type in ["page", "service", "caseStudy"] && slug.current == $slug][0]{      _id,  _type,  title,  "slug": slug.current,  _type == "caseStudy" => {    "color": color.hex  },  blocks[]{    ...  }  }
+export type PageQueryResult =
+  | {
+      _id: string
+      _type: "caseStudy"
+      title: string | null
+      slug: string | null
+      color: string | null
+      blocks: Array<
+        | {
+            _key: string
+            _type: "banner1"
+            headingBlock?: HeadingBlock
+            description?: string
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "banner2"
+            headingBlock?: HeadingBlock
+            description?: string
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "buttonsBlock"
+            headingBlock?: HeadingBlock
+            buttons?: Array<
+              {
+                _key: string
+              } & Button
+            >
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "caseStudiesBlock"
+            layout?: "fullBlock" | "row"
+            headingBlock?: HeadingBlock
+            caseStudies?: Array<
+              {
+                _key: string
+              } & CaseStudyReference
+            >
+            button?: Button
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "formContact"
+            text?: string
+            redirectLocation?: Slug
+            sidebarText?: RichText
+          }
+        | {
+            _key: string
+            _type: "gallery"
+            title?: string
+            image?: Array<
+              {
+                _key: string
+              } & ImageWithAlt
+            >
+          }
+        | {
+            _key: string
+            _type: "heroBasic"
+            headingBlock?: HeadingBlock
+            text?: RichText
+            image?: ImageWithAlt
+            imagePosition?: "center" | "fullSpan" | "left" | "right"
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "heroHome"
+            bigText?: string
+            rotatingText?: Array<string>
+            timeOnSlide?: number
+            text?: RichText
+            imageLeft?: ImageWithAlt
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "logoGrid"
+            headingBlock?: HeadingBlock
+            logos?: Array<
+              {
+                _key: string
+              } & Logo
+            >
+            columns?: number
+            rows?: number
+            convertToBW?: boolean
+            isDark?: boolean
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "reviewsBlock"
+            reviews?: Array<
+              {
+                _key: string
+              } & Review
+            >
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "servicesBlock"
+            headingBlock?: HeadingBlock
+            services?: Array<
+              {
+                _key: string
+              } & ServiceReference
+            >
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "steps"
+            headingBlock?: HeadingBlock
+            steps?: Array<
+              {
+                _key: string
+              } & Step
+            >
+            isDark?: boolean
+            isActive?: boolean
+          }
+        | {
+            _key: string
+            _type: "textBlockQuarters"
+            heading?: string
+            text?: RichText
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "textBlockWithImage"
+            text?: RichText
+            image?: ImageWithAlt
+            video?: Youtube
+            imagePosition?: "center" | "fullSpan" | "left" | "right"
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "twoPanelText"
+            headingBlock?: HeadingBlock
+            leftText?: RichText
+            rightText?: RichText
+            isDark?: boolean
+          }
+      > | null
+    }
+  | {
+      _id: string
+      _type: "page"
+      title: string | null
+      slug: string | null
+      blocks: Array<
+        | {
+            _key: string
+            _type: "banner1"
+            headingBlock?: HeadingBlock
+            description?: string
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "banner2"
+            headingBlock?: HeadingBlock
+            description?: string
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "buttonsBlock"
+            headingBlock?: HeadingBlock
+            buttons?: Array<
+              {
+                _key: string
+              } & Button
+            >
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "caseStudiesBlock"
+            layout?: "fullBlock" | "row"
+            headingBlock?: HeadingBlock
+            caseStudies?: Array<
+              {
+                _key: string
+              } & CaseStudyReference
+            >
+            button?: Button
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "formContact"
+            text?: string
+            redirectLocation?: Slug
+            sidebarText?: RichText
+          }
+        | {
+            _key: string
+            _type: "gallery"
+            title?: string
+            image?: Array<
+              {
+                _key: string
+              } & ImageWithAlt
+            >
+          }
+        | {
+            _key: string
+            _type: "heroBasic"
+            headingBlock?: HeadingBlock
+            text?: RichText
+            image?: ImageWithAlt
+            imagePosition?: "center" | "fullSpan" | "left" | "right"
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "heroHome"
+            bigText?: string
+            rotatingText?: Array<string>
+            timeOnSlide?: number
+            text?: RichText
+            imageLeft?: ImageWithAlt
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "logoGrid"
+            headingBlock?: HeadingBlock
+            logos?: Array<
+              {
+                _key: string
+              } & Logo
+            >
+            columns?: number
+            rows?: number
+            convertToBW?: boolean
+            isDark?: boolean
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "reviewsBlock"
+            reviews?: Array<
+              {
+                _key: string
+              } & Review
+            >
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "servicesBlock"
+            headingBlock?: HeadingBlock
+            services?: Array<
+              {
+                _key: string
+              } & ServiceReference
+            >
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "steps"
+            headingBlock?: HeadingBlock
+            steps?: Array<
+              {
+                _key: string
+              } & Step
+            >
+            isDark?: boolean
+            isActive?: boolean
+          }
+        | {
+            _key: string
+            _type: "textBlockQuarters"
+            heading?: string
+            text?: RichText
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "textBlockWithImage"
+            text?: RichText
+            image?: ImageWithAlt
+            video?: Youtube
+            imagePosition?: "center" | "fullSpan" | "left" | "right"
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "twoPanelText"
+            headingBlock?: HeadingBlock
+            leftText?: RichText
+            rightText?: RichText
+            isDark?: boolean
+          }
+      > | null
+    }
+  | {
+      _id: string
+      _type: "service"
+      title: string | null
+      slug: string | null
+      blocks: Array<
+        | {
+            _key: string
+            _type: "banner1"
+            headingBlock?: HeadingBlock
+            description?: string
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "banner2"
+            headingBlock?: HeadingBlock
+            description?: string
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "buttonsBlock"
+            headingBlock?: HeadingBlock
+            buttons?: Array<
+              {
+                _key: string
+              } & Button
+            >
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "caseStudiesBlock"
+            layout?: "fullBlock" | "row"
+            headingBlock?: HeadingBlock
+            caseStudies?: Array<
+              {
+                _key: string
+              } & CaseStudyReference
+            >
+            button?: Button
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "formContact"
+            text?: string
+            redirectLocation?: Slug
+            sidebarText?: RichText
+          }
+        | {
+            _key: string
+            _type: "gallery"
+            title?: string
+            image?: Array<
+              {
+                _key: string
+              } & ImageWithAlt
+            >
+          }
+        | {
+            _key: string
+            _type: "heroBasic"
+            headingBlock?: HeadingBlock
+            text?: RichText
+            image?: ImageWithAlt
+            imagePosition?: "center" | "fullSpan" | "left" | "right"
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "heroHome"
+            bigText?: string
+            rotatingText?: Array<string>
+            timeOnSlide?: number
+            text?: RichText
+            imageLeft?: ImageWithAlt
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "logoGrid"
+            headingBlock?: HeadingBlock
+            logos?: Array<
+              {
+                _key: string
+              } & Logo
+            >
+            columns?: number
+            rows?: number
+            convertToBW?: boolean
+            isDark?: boolean
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "reviewsBlock"
+            reviews?: Array<
+              {
+                _key: string
+              } & Review
+            >
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "servicesBlock"
+            headingBlock?: HeadingBlock
+            services?: Array<
+              {
+                _key: string
+              } & ServiceReference
+            >
+            button?: Button
+          }
+        | {
+            _key: string
+            _type: "steps"
+            headingBlock?: HeadingBlock
+            steps?: Array<
+              {
+                _key: string
+              } & Step
+            >
+            isDark?: boolean
+            isActive?: boolean
+          }
+        | {
+            _key: string
+            _type: "textBlockQuarters"
+            heading?: string
+            text?: RichText
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "textBlockWithImage"
+            text?: RichText
+            image?: ImageWithAlt
+            video?: Youtube
+            imagePosition?: "center" | "fullSpan" | "left" | "right"
+            isDark?: boolean
+          }
+        | {
+            _key: string
+            _type: "twoPanelText"
+            headingBlock?: HeadingBlock
+            leftText?: RichText
+            rightText?: RichText
+            isDark?: boolean
+          }
+      > | null
+    }
+  | null
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: pathsQuery
+// Query: *[    _type in ["page", "service", "caseStudy"]    && defined(slug.current)    && _id != *[_id == "siteSettings"][0].homePage._ref  ].slug.current
+export type PathsQueryResult = Array<string>
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: projectPaginationQuery
+// Query: {    "previous": *[_type == "caseStudy" && slug.current == $previousSlug][0]{      title,      "color": color.hex,        "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  )    },    "next": *[_type == "caseStudy" && slug.current == $nextSlug][0]{      title,      "color": color.hex,        "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  )    }  }
+export type ProjectPaginationQueryResult = {
+  previous: {
+    title: string | null
+    color: string | null
+    href: string | "/" | null
+  } | null
+  next: {
+    title: string | null
+    color: string | null
+    href: string | "/" | null
+  } | null
+}
 
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_type == "siteSettings"][0]{"title": globalSeo.title}': SettingsQueryResult
+    '\n  *[_id == "siteSettings"][0]{\n    navLinks[]->{\n      _id,\n      title,\n      "slug": slug.current,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n\n    },\n    socialMediaHandle\n  }\n': SettingsQueryResult
+    '\n  *[_id == "siteSettings"][0].homePage->{\n    \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  _type == "caseStudy" => {\n    "color": color.hex\n  },\n  blocks[]{\n    ...\n  }\n\n  }\n': HomePageQueryResult
+    '\n  *[_type in ["page", "service", "caseStudy"] && slug.current == $slug][0]{\n    \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  _type == "caseStudy" => {\n    "color": color.hex\n  },\n  blocks[]{\n    ...\n  }\n\n  }\n': PageQueryResult
+    '\n  *[\n    _type in ["page", "service", "caseStudy"]\n    && defined(slug.current)\n    && _id != *[_id == "siteSettings"][0].homePage._ref\n  ].slug.current\n': PathsQueryResult
+    '\n  {\n    "previous": *[_type == "caseStudy" && slug.current == $previousSlug][0]{\n      title,\n      "color": color.hex,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n\n    },\n    "next": *[_type == "caseStudy" && slug.current == $nextSlug][0]{\n      title,\n      "color": color.hex,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n\n    }\n  }\n': ProjectPaginationQueryResult
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
