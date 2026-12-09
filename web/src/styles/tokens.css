@@ -1,0 +1,199 @@
+/*
+  Breakpoints. Custom properties can't be used in media queries, so these are
+  written out where they're needed, as em min-widths like the old media helper:
+
+  small   480px   30em
+  medium  768px   48em
+  large   992px   62em
+  xLarge  1200px  75em
+  xxLarge 1500px  93.75em
+*/
+
+:root {
+  --black: #02161e;
+  --white: #fefefe;
+  --seal: #00b4bf;
+  --watermelly: #e84a5f;
+  --pulp: #ffde67;
+  --aloe: #00d98b;
+
+  --gatsby: #663399;
+  --netlify: #00ad9f;
+  --sanity: #f04a39;
+  --github: #333333;
+  --facebook: #3b5998;
+  --twitter: #1da1f2;
+  --linked-in: #007bb5;
+  --instagram: #c32aa3;
+  --dribbble: #ea4c89;
+
+  --font-body: var(--font-poppins), sans-serif;
+  --font-heading: var(--font-poppins), sans-serif;
+  --font-monospace: Menlo, monospace;
+
+  --font-size-base-small: 15px;
+  --font-size-base-medium: 17px;
+  --font-size-base-large: 18px;
+  --font-size-base: 19px;
+  --font-size-small: 15px;
+  --font-size-button: 19px;
+  --font-size-button-icon: 16px;
+  --font-size-h1: 55px;
+  --font-size-sub-h1: 19px;
+  --font-size-h2: 32px;
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  --line-height-body: 1.9;
+  --line-height-heading: 1.5;
+
+  --letter-spacing-body: normal;
+  --letter-spacing-caps: 0.5em;
+
+  --space-base: 40px;
+  --section-s: 50px;
+  --section-m: 60px;
+  --section-l: 100px;
+
+  --transition: all 0.2s 0s ease;
+}
+
+/* Themes. Every block sets the full set, so themes can nest. */
+
+:root,
+[data-theme="base"] {
+  --text: var(--black);
+  --background: var(--white);
+  --accent: var(--seal);
+  --accent-hover: var(--black);
+  --accent-hover-text: var(--white);
+  --on-accent: var(--white);
+  /* Links take the accent when it reads against the background, else the text colour */
+  --link: var(--seal);
+  --shadow-box: 0px 10px 35px rgb(0 0 0 / 0.1);
+  --shadow-box-hover: 0px 15px 35px rgb(0 0 0 / 0.2);
+  --grid-color: var(--black);
+  --grid-opacity: 0.045;
+}
+
+[data-theme="dark-base"] {
+  --text: var(--white);
+  --background: var(--black);
+  --accent: var(--seal);
+  --accent-hover: var(--seal);
+  --accent-hover-text: var(--black);
+  --on-accent: var(--white);
+  --link: var(--seal);
+  --shadow-box: 0px 10px 35px rgb(255 255 255 / 0.1);
+  --shadow-box-hover: 0px 15px 35px rgb(255 255 255 / 0.2);
+  --grid-color: var(--white);
+  --grid-opacity: 0.1;
+}
+
+[data-theme="light-pulp"] {
+  --text: var(--black);
+  --background: var(--white);
+  --accent: var(--pulp);
+  --accent-hover: var(--black);
+  --accent-hover-text: var(--white);
+  --on-accent: var(--black);
+  --link: var(--black);
+  --shadow-box: 0px 10px 35px rgb(0 0 0 / 0.1);
+  --shadow-box-hover: 0px 15px 35px rgb(0 0 0 / 0.2);
+  --grid-color: var(--black);
+  --grid-opacity: 0.045;
+}
+
+[data-theme="dark-pulp"] {
+  --text: var(--white);
+  --background: var(--black);
+  --accent: var(--pulp);
+  --accent-hover: var(--white);
+  --accent-hover-text: var(--black);
+  --on-accent: var(--black);
+  --link: var(--pulp);
+  --shadow-box: 0px 10px 35px rgb(0 0 0 / 0.1);
+  --shadow-box-hover: 0px 15px 35px rgb(0 0 0 / 0.2);
+  --grid-color: var(--white);
+  --grid-opacity: 0.1;
+}
+
+[data-theme="light-watermelly"] {
+  --text: var(--black);
+  --background: var(--white);
+  --accent: var(--watermelly);
+  --accent-hover: var(--black);
+  --accent-hover-text: var(--white);
+  --on-accent: var(--white);
+  --link: var(--watermelly);
+  --shadow-box: 0px 10px 35px rgb(0 0 0 / 0.1);
+  --shadow-box-hover: 0px 15px 35px rgb(0 0 0 / 0.2);
+  --grid-color: var(--black);
+  --grid-opacity: 0.045;
+}
+
+[data-theme="dark-watermelly"] {
+  --text: var(--white);
+  --background: var(--black);
+  --accent: var(--watermelly);
+  --accent-hover: var(--white);
+  --accent-hover-text: var(--watermelly);
+  --on-accent: var(--white);
+  --link: var(--watermelly);
+  --shadow-box: 0px 10px 35px rgb(0 0 0 / 0.1);
+  --shadow-box-hover: 0px 15px 35px rgb(0 0 0 / 0.2);
+  --grid-color: var(--white);
+  --grid-opacity: 0.1;
+}
+
+/*
+  Case studies set --brand, --brand-text and --brand-link on a [data-brand]
+  element. Inside it every light theme becomes base with the brand as accent,
+  and every dark theme becomes the brand colour as background.
+*/
+
+[data-brand],
+[data-brand] [data-theme] {
+  --text: var(--black);
+  --background: var(--white);
+  --accent: var(--brand);
+  --accent-hover: var(--black);
+  --accent-hover-text: var(--white);
+  --on-accent: var(--white);
+  --link: var(--brand-link);
+  --shadow-box: 0px 10px 35px rgb(0 0 0 / 0.1);
+  --shadow-box-hover: 0px 15px 35px rgb(0 0 0 / 0.2);
+  --grid-color: var(--black);
+  --grid-opacity: 0.045;
+}
+
+[data-brand] [data-theme^="dark"] {
+  --text: var(--brand-text);
+  --background: var(--brand);
+  --accent: var(--brand);
+  --accent-hover: var(--seal);
+  --accent-hover-text: var(--black);
+  --on-accent: var(--white);
+  --link: var(--brand-text);
+  --shadow-box: 0px 10px 35px rgb(255 255 255 / 0.1);
+  --shadow-box-hover: 0px 15px 35px rgb(255 255 255 / 0.2);
+  --grid-color: var(--brand-text);
+  --grid-opacity: 0.1;
+}
+
+/* Declared on every themed element so they resolve against that element's theme */
+:root,
+[data-theme],
+[data-brand] {
+  --grid-line: color-mix(
+    in srgb,
+    var(--grid-color) calc(var(--grid-opacity) * 100%),
+    transparent
+  );
+  --text-muted: color-mix(in srgb, var(--text) 80%, transparent);
+}

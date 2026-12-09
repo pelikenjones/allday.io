@@ -1,10 +1,150 @@
+html,
+body {
+  font-size: var(--font-size-base-small);
+
+  @media (min-width: 48em) {
+    font-size: var(--font-size-base-medium);
+  }
+
+  @media (min-width: 62em) {
+    font-size: var(--font-size-base-large);
+  }
+
+  @media (min-width: 75em) {
+    font-size: var(--font-size-base);
+  }
+}
+
+html {
+  box-sizing: border-box;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+  box-sizing: inherit;
 }
 
 body {
+  padding: 0;
   margin: 0;
-  font-family: var(--font-poppins), sans-serif;
+  line-height: var(--line-height-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Buttons are links too, and style themselves */
+a:not([data-button]) {
+  text-decoration: underline;
+  color: var(--black);
+  transition: var(--transition);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: var(--space-base) 0 calc(var(--space-base) / 2);
+}
+
+/*
+  A stray brace in the old global heading styles turned this into a rule for
+  every element. Pages were laid out with it, so it stays.
+*/
+:first-child {
+  margin-top: 0;
+}
+
+h4 {
+  margin-bottom: 200px;
+}
+
+button {
+  transition: var(--transition);
+}
+
+table {
+  width: 90%;
+  border-spacing: 0;
+}
+
+table tr td {
+  text-align: center;
+  padding: 0;
+}
+
+table.striped tr:nth-child(even) {
+  background: #f0f0f0;
+}
+
+::selection {
+  background-color: var(--seal);
+  color: var(--black);
+}
+
+p,
+li {
+  line-height: var(--line-height-body);
+}
+
+ul {
+  list-style-type: square;
+}
+
+/* Fills for inline SVG artwork, e.g. the pineapple */
+.color-seal {
+  fill: var(--seal);
+}
+.color-watermelly {
+  fill: var(--watermelly);
+}
+.color-pulp {
+  fill: var(--pulp);
+}
+.color-aloe {
+  fill: var(--aloe);
+}
+.color-white {
+  fill: var(--white);
+}
+.color-black {
+  fill: var(--black);
+}
+
+svg .pulp {
+  fill: var(--pulp);
+}
+
+i {
+  display: none !important;
+}
+
+.block-content {
+  & ul,
+  & ol {
+    padding-left: 40px;
+  }
+
+  & ol {
+    list-style: none;
+    counter-reset: item;
+
+    & li {
+      counter-increment: item;
+      display: flex;
+    }
+
+    & li::before {
+      content: counter(item) ". ";
+      font-weight: var(--font-weight-bold);
+      text-align: left;
+      width: 30px;
+      padding-right: 10px;
+      display: block;
+    }
+  }
 }
