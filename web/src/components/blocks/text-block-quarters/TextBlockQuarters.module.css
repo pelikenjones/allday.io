@@ -1,0 +1,41 @@
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: calc(var(--space-base) / 2);
+
+  @media (min-width: 48em) {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: var(--space-base);
+  }
+
+  & a {
+    color: var(--link);
+  }
+
+  & > h2 {
+    grid-column: 1 / span 1;
+    color: var(--text);
+    margin: 0;
+  }
+
+  & > div {
+    grid-column: span 1;
+
+    @media (min-width: 48em) {
+      grid-column: 2 / span 3;
+    }
+
+    & p:first-of-type {
+      margin-top: 0;
+    }
+  }
+}
+
+.text {
+  & ul,
+  & li {
+    padding: 0;
+    margin: 0;
+    margin-left: 5px;
+  }
+}

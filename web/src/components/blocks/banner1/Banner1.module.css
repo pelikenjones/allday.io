@@ -1,0 +1,46 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  @media (min-width: 48em) {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  & h2 {
+    margin: 0;
+
+    @media (min-width: 48em) {
+      width: calc(100% - (78px * 2));
+    }
+  }
+}
+
+.container .button {
+  margin-top: 30px;
+}
+
+.pineappleDude {
+  display: none;
+  position: absolute;
+  top: -60px;
+  left: calc(100% - 200px);
+  height: calc(100% + 78px);
+  width: 100vw;
+  transition: var(--transition);
+
+  @media (min-width: 48em) {
+    display: block;
+  }
+}
+
+.wrapper:hover .pineappleDude {
+  left: calc(100% - 400px);
+}
+
+.image {
+  position: absolute;
+  bottom: 0;
+}

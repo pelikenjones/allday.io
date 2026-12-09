@@ -1,0 +1,129 @@
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: auto auto auto;
+
+  & a {
+    color: var(--link);
+  }
+
+  & .subHeading {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 1;
+  }
+
+  & .title {
+    grid-column: 1 / span 3;
+    grid-row: 2 / span 1;
+    margin-top: 0;
+    font-size: 45px;
+
+    @media (min-width: 48em) {
+      font-size: 50px;
+    }
+
+    @media (min-width: 62em) {
+      font-size: 60px;
+    }
+
+    @media (min-width: 75em) {
+      font-size: 70px;
+    }
+  }
+
+  & .text {
+    grid-column: 1 / span 3;
+    grid-row: 3 / span 1;
+    margin-top: var(--space-base);
+  }
+}
+
+.centered {
+  grid-template-columns: 1fr;
+
+  & .copy {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+}
+
+.image {
+  position: relative;
+  overflow: hidden;
+
+  & img {
+    object-fit: cover;
+  }
+}
+
+.fullSpanImage {
+  height: 80vh;
+  margin-top: var(--space-base);
+
+  @media (min-width: 48em) {
+    margin-top: var(--section-s);
+  }
+}
+
+.centerImage {
+  width: 100%;
+  margin-top: var(--space-base);
+
+  @media (min-width: 48em) {
+    margin-top: var(--section-s);
+  }
+}
+
+.sideBySide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  @media (min-width: 48em) {
+    flex-direction: row;
+  }
+
+  & .container {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    padding: var(--space-base);
+
+    @media (min-width: 48em) {
+      width: 50vw;
+      padding: var(--section-s);
+    }
+
+    & > div {
+      max-width: calc(600px - var(--space-base) * 2);
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  & .sideImage {
+    min-height: 100%;
+
+    @media (min-width: 48em) {
+      width: 50vw;
+    }
+  }
+}
+
+.imageLeft {
+  @media (min-width: 48em) {
+    flex-direction: row-reverse;
+
+    & .container {
+      justify-content: flex-start;
+    }
+  }
+}
+
+.imageRight {
+  @media (min-width: 48em) {
+    & .container {
+      justify-content: flex-end;
+    }
+  }
+}

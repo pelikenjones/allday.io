@@ -1,0 +1,21 @@
+.container a {
+  color: var(--link);
+}
+
+.container p {
+  margin-top: var(--space-base);
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  @media (min-width: 48em) {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-base);
+  }
+}
