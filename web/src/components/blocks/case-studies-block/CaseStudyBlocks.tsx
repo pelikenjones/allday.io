@@ -43,9 +43,10 @@ export function CaseStudyBlocks({
             columnsFor(count)
           )}
         >
-          {caseStudies?.map((caseStudy) => {
+          {caseStudies?.map((caseStudy, index) => {
             const { image } = caseStudy
             const hasImage = Boolean(image?.asset)
+            const spansRow = count % 2 === 1 && index === 0
 
             return (
               <li
@@ -59,7 +60,11 @@ export function CaseStudyBlocks({
                       image={image}
                       alt={image.alt || caseStudy.title || ""}
                       fill
-                      sizes="(min-width: 48em) 50vw, 100vw"
+                      sizes={
+                        spansRow
+                          ? "(min-width: 75em) 50vw, 100vw"
+                          : "(min-width: 48em) 50vw, 100vw"
+                      }
                       style={{ objectFit: "cover" }}
                     />
                   </div>
