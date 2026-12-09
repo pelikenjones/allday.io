@@ -1,0 +1,9 @@
+# Redirects from what the browser requests to what we serve
+/about                                /design-architects/
+/who-we-are/                          /design-architects/
+/who-we-are                           /design-architects/
+/contact                              /call-design-team/
+/get-in-touch                         /call-design-team/
+/get-started.php                      /call-design-team/
+/portfolio/marc-edwards-photographs   /call-design-team/
+/helplocal/*                          /call-design-team/  301
