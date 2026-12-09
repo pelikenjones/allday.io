@@ -8,7 +8,8 @@
     "build": "sanity build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "migrate:export": "node migrations/migrate-export.ts"
+    "migrate:export": "node migrations/migrate-export.ts",
+    "typegen": "sanity schemas extract --force && sanity typegen generate"
   },
   "dependencies": {
     "@sanity/color-input": "^7.0.1",

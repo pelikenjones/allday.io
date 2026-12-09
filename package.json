@@ -10,7 +10,8 @@
     "build": "pnpm -r build",
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "typegen": "pnpm --filter studio typegen"
   },
   "devDependencies": {
     "prettier": "^3.6.2"

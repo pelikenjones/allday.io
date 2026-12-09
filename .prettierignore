@@ -4,3 +4,4 @@ dist
 pnpm-lock.yaml
 web/sanity.types.ts
 studio/.sanity
+studio/schema.json

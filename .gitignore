@@ -5,6 +5,7 @@ dist/
 .netlify/
 *.tsbuildinfo
 next-env.d.ts
+studio/schema.json
 
 .env*
 !.env.example
