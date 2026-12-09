@@ -1,5 +1,5 @@
 import { createClient } from "next-sanity"
-import { apiVersion, dataset, projectId } from "./env"
+import { apiVersion, dataset, projectId, studioUrl } from "./env"
 
 export const client = createClient({
   projectId,
@@ -7,4 +7,5 @@ export const client = createClient({
   apiVersion,
   useCdn: true,
   perspective: "published",
+  stega: { studioUrl },
 })

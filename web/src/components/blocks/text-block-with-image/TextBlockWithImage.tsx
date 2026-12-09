@@ -1,3 +1,4 @@
+import { stegaClean } from "next-sanity"
 import { Container } from "@/components/elements/Container"
 import { RichText } from "@/components/elements/RichText"
 import { Wrapper } from "@/components/elements/Wrapper"
@@ -11,9 +12,10 @@ export function TextBlockWithImage({
   text,
   image,
   video,
-  imagePosition,
+  imagePosition: rawImagePosition,
   isDark,
 }: BlockProps<"textBlockWithImage">) {
+  const imagePosition = stegaClean(rawImagePosition)
   const theme = isDark ? "dark-base" : "base"
   const body = text && (
     <div className={styles.text}>

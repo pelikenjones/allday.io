@@ -1,3 +1,4 @@
+import { stegaClean } from "next-sanity"
 import { Container } from "@/components/elements/Container"
 import { H1, SubHeading } from "@/components/elements/Heading"
 import { RichText } from "@/components/elements/RichText"
@@ -11,9 +12,10 @@ export function HeroBasic({
   headingBlock,
   text,
   image,
-  imagePosition,
+  imagePosition: rawImagePosition,
   isDark,
 }: BlockProps<"heroBasic">) {
+  const imagePosition = stegaClean(rawImagePosition)
   const theme = isDark ? "dark-base" : "base"
   const hasImage = Boolean(image?.asset)
 

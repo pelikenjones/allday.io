@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { PortableText, type PortableTextComponents } from "@portabletext/react"
+import { stegaClean } from "next-sanity"
 import type { BlockProps } from "@/components/blocks/types"
 import { cn } from "@/lib/cn"
 import { Button } from "./Button"
@@ -40,6 +41,20 @@ const components: PortableTextComponents = {
   },
 }
 
+// Components are looked up by style and list type, so draft mode's stega
+// characters must not end up on them.
+function cleanBlocks(value: RichTextValue): RichTextValue {
+  return value.map((block) =>
+    block._type === "block"
+      ? {
+          ...block,
+          style: stegaClean(block.style),
+          listItem: stegaClean(block.listItem),
+        }
+      : block
+  )
+}
+
 export function RichText({
   value,
   className,
@@ -49,7 +64,7 @@ export function RichText({
 }) {
   return (
     <div className={cn("block-content", className)}>
-      <PortableText value={value} components={components} />
+      <PortableText value={cleanBlocks(value)} components={components} />
     </div>
   )
 }
