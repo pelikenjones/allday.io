@@ -1,0 +1,85 @@
+.wrapper {
+  background-color: var(--background);
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--section-s);
+  padding-bottom: var(--section-s);
+  z-index: 2;
+
+  @media (min-width: 48em) {
+    padding-top: var(--section-m);
+    padding-bottom: var(--section-m);
+  }
+
+  @media (min-width: 62em) {
+    padding-top: var(--section-l);
+    padding-bottom: var(--section-l);
+  }
+
+  & a:not([data-button]) {
+    color: var(--link);
+  }
+
+  & p,
+  & li {
+    color: var(--text-muted);
+
+    & strong {
+      color: var(--text);
+    }
+  }
+
+  & ::selection {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+.extraSpace {
+  padding-top: calc(var(--section-s) + 50px);
+  padding-bottom: calc(var(--section-s) + 50px);
+
+  @media (min-width: 48em) {
+    padding-top: calc(var(--section-m) + 50px);
+    padding-bottom: calc(var(--section-m) + 50px);
+  }
+
+  @media (min-width: 62em) {
+    padding-top: calc(var(--section-l) + 50px);
+    padding-bottom: calc(var(--section-l) + 50px);
+  }
+}
+
+.halfSpace {
+  padding-top: calc(var(--section-s) / 2);
+  padding-bottom: calc(var(--section-s) / 2);
+
+  @media (min-width: 48em) {
+    padding-top: calc(var(--section-m) / 2);
+    padding-bottom: calc(var(--section-m) / 2);
+  }
+
+  @media (min-width: 62em) {
+    padding-top: calc(var(--section-l) / 2);
+    padding-bottom: calc(var(--section-l) / 2);
+  }
+}
+
+/* The grid lines paint the background instead */
+.hasGrid {
+  background-color: transparent;
+}
+
+.noSpace {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.noSpaceBottom {
+  padding-bottom: 0 !important;
+}
+
+.noSpaceTop {
+  padding-top: 0 !important;
+}

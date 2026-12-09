@@ -1,0 +1,4 @@
+.colorWrap ::selection {
+  background: var(--brand) !important;
+  color: var(--brand-text) !important;
+}

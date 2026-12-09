@@ -1,0 +1,30 @@
+.headingBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: calc(var(--section-s) / 2);
+
+  & > * {
+    text-align: center;
+  }
+
+  @media (min-width: 48em) {
+    margin-bottom: calc(var(--section-m) / 2);
+  }
+
+  @media (min-width: 62em) {
+    margin-bottom: calc(var(--section-l) / 2);
+  }
+
+  & :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: 0;
+  }
+}
+
+.left {
+  align-items: flex-start;
+}
+
+.subHeading {
+  margin-bottom: 10px;
+}

@@ -1,0 +1,113 @@
+.button {
+  --fill: var(--accent);
+
+  border: 3px solid var(--fill);
+  background-color: var(--fill);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  border-radius: 1px;
+  text-decoration: none;
+  color: var(--white);
+  padding: 23px 50px 21px;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 0 1rem 0;
+  line-height: 1;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+
+  & * {
+    color: var(--on-accent);
+  }
+
+  &:hover {
+    color: var(--accent-hover-text);
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+
+    & * {
+      color: var(--accent-hover-text);
+    }
+  }
+}
+
+.textBox {
+  margin-top: calc(var(--space-base) / 2);
+}
+
+.black {
+  --fill: var(--black);
+}
+
+.white {
+  --fill: var(--white);
+}
+
+.seal {
+  --fill: var(--seal);
+}
+
+.watermelly {
+  --fill: var(--watermelly);
+}
+
+.pulp {
+  --fill: var(--pulp);
+}
+
+.aloe {
+  --fill: var(--aloe);
+}
+
+.white,
+.pulp {
+  color: var(--black);
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--fill);
+}
+
+/*
+  Hover states, in the order the old conditionals overrode each other.
+  Each rule is at least as specific as the one before it.
+*/
+
+.colored:hover {
+  background-color: var(--black);
+  border-color: var(--black);
+}
+
+.colored.onDark:hover {
+  background-color: var(--white);
+  border-color: var(--white);
+}
+
+.button.white:hover,
+.button.black:hover {
+  color: var(--on-accent);
+  background-color: var(--seal);
+  border-color: var(--seal);
+}
+
+.colored.ghost:hover {
+  background-color: var(--fill);
+  border-color: var(--fill);
+}
+
+.ghost.white:hover,
+.ghost.black:hover {
+  color: var(--accent-hover-text);
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.ghost.pulp:hover {
+  color: var(--black);
+}
+
+.button.onDark:hover {
+  color: var(--black);
+}

@@ -1,0 +1,100 @@
+/* After https://codepen.io/arturoalviar/pen/YEgdLP */
+
+.playButton {
+  display: inline-block;
+  z-index: 2;
+  transform-origin: center;
+  background-color: #fff;
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+
+  & svg {
+    fill: var(--accent);
+
+    & path {
+      stroke: var(--accent);
+    }
+  }
+}
+
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.circle {
+  background: rgb(255 255 255 / 0.2);
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: 100%;
+  animation: small-scale 3s infinite;
+}
+
+.delayed {
+  animation-delay: 0.5s;
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+}
+
+.triangle {
+  animation: fade-in 4s ease infinite;
+}
+
+.path {
+  stroke-dasharray: 90;
+  stroke-dashoffset: 0;
+  animation: triangle-stroke 4s infinite;
+  animation-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circle,
+  .triangle,
+  .path {
+    animation: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes triangle-stroke {
+  from {
+    stroke-dashoffset: 90;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes small-scale {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
