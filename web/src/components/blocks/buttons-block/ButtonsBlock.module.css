@@ -1,0 +1,10 @@
+.buttons {
+  display: grid;
+  align-content: center;
+  grid-gap: var(--space-base);
+  grid-template-columns: 1fr;
+
+  @media (min-width: 48em) {
+    grid-template-columns: repeat(var(--count), 1fr);
+  }
+}

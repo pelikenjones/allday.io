@@ -1,0 +1,44 @@
+.links {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin: var(--space-base) 0 0;
+  padding: 0;
+  list-style: none;
+
+  & li {
+    margin: 0;
+    padding-right: 40px;
+  }
+
+  & a {
+    & svg path {
+      fill: var(--icon, var(--black));
+      transition: var(--transition);
+    }
+
+    &:hover svg path {
+      fill: var(--black);
+    }
+  }
+}
+
+.facebook {
+  --icon: var(--facebook);
+}
+
+.dribbble {
+  --icon: var(--dribbble);
+}
+
+.instagram {
+  --icon: var(--instagram);
+}
+
+.linkedIn {
+  --icon: var(--linked-in);
+}
+
+.twitter {
+  --icon: var(--twitter);
+}

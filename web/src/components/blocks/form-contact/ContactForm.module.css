@@ -1,0 +1,31 @@
+.form button {
+  width: 100%;
+
+  @media (min-width: 48em) {
+    width: 50%;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.input {
+  border: none;
+  border-bottom: 3px solid rgb(2 22 30 / 0.8);
+  border-radius: 1px;
+  padding: 15px;
+  margin: 15px 0 30px 1px;
+  font-weight: var(--font-weight-bold);
+  transition: var(--transition);
+
+  &:focus,
+  &:hover {
+    border-color: var(--seal);
+  }
+}
+
+.status {
+  margin: 0;
+}

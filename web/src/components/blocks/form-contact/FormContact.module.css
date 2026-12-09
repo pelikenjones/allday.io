@@ -1,0 +1,62 @@
+.layout {
+  background-color: var(--background);
+  border-bottom: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: var(--section-s);
+  grid-gap: var(--section-s);
+
+  @media (min-width: 48em) {
+    padding: var(--section-s);
+    grid-gap: var(--section-s);
+  }
+
+  @media (min-width: 62em) {
+    padding: var(--section-m);
+    grid-gap: var(--section-m);
+  }
+
+  @media (min-width: 75em) {
+    padding: var(--section-l);
+    grid-gap: var(--section-l);
+  }
+
+  /* Declared after the padding above, so these win at every width */
+  padding-left: calc(var(--section-s) / 2);
+  padding-right: calc(var(--section-s) / 2);
+
+  @media (min-width: 62em) {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.twoColumn {
+  @media (min-width: 62em) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.text {
+  font-weight: var(--font-weight-bold);
+  font-size: 19px;
+  line-height: 1.5;
+
+  @media (min-width: 48em) {
+    font-size: 25px;
+  }
+
+  @media (min-width: 62em) {
+    grid-column: span 2;
+    width: 75%;
+    font-size: 35px;
+  }
+}
+
+.sidebar p:first-of-type {
+  margin-top: 0;
+}
+
+.social {
+  margin-top: 40px;
+}

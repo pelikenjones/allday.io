@@ -1,0 +1,41 @@
+.gallery {
+  columns: 2;
+  column-width: 384px;
+}
+
+.item {
+  display: block;
+  width: 100%;
+  padding: 30px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  break-inside: avoid;
+
+  @media (min-width: 48em) {
+    padding: 25px;
+  }
+
+  &:first-of-type {
+    column-span: all;
+  }
+}
+
+.frame {
+  display: block;
+  overflow: hidden;
+  box-shadow: 0px 5px 20px rgb(2 22 30 / 0.2);
+  background-color: var(--white);
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: var(--white);
+  transition: var(--transition);
+
+  &:hover {
+    background-color: rgb(2 22 30 / 0.05);
+  }
+}
