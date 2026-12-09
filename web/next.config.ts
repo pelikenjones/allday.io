@@ -9,6 +9,9 @@ const config: NextConfig = {
   env: {
     BUILD_TIME: new Date().toISOString(),
   },
+  async redirects() {
+    return [{ source: "/home", destination: "/", permanent: true }]
+  },
 }
 
 export default config

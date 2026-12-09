@@ -1,0 +1,7 @@
+.label {
+  margin: 0;
+  padding: 20px;
+  border: 1px dashed currentColor;
+  font-family: var(--font-monospace);
+  text-align: center;
+}

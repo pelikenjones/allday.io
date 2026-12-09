@@ -1,0 +1,109 @@
+.pagination {
+  & ul {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    padding: 0;
+  }
+
+  & li {
+    width: 50%;
+  }
+
+  & li a {
+    text-decoration: none;
+  }
+
+  & div {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.link {
+  --hover-color: var(--accent);
+
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  font-weight: var(--font-weight-bold);
+  grid-template-areas: "arrow" "link";
+
+  @media (min-width: 48em) {
+    grid-template-columns: auto auto;
+    grid-template-areas: "arrow link";
+    gap: var(--space-base);
+  }
+
+  & div {
+    grid-area: link;
+  }
+
+  & span {
+    color: var(--text);
+    transition: var(--transition);
+  }
+
+  & svg {
+    grid-area: arrow;
+    height: 40px;
+    width: 40px;
+    transition: var(--transition);
+  }
+
+  &:hover {
+    @media (min-width: 48em) {
+      gap: calc(var(--space-base) + 10px);
+    }
+
+    & span {
+      color: var(--hover-color);
+    }
+
+    & svg {
+      fill: var(--hover-color);
+    }
+  }
+}
+
+.label {
+  font-size: 14px;
+
+  @media (min-width: 48em) {
+    font-size: 30px;
+  }
+}
+
+.link .title {
+  font-size: 13px;
+  font-weight: var(--font-weight-light);
+  color: color-mix(in srgb, var(--text) 70%, transparent);
+
+  @media (min-width: 48em) {
+    font-size: 15px;
+  }
+}
+
+.previous .link {
+  @media (min-width: 48em) {
+    grid-template-columns: 40px auto;
+  }
+}
+
+/* Pushed right even when there's no previous project */
+.next {
+  margin-left: auto;
+  text-align: right;
+
+  & .link {
+    @media (min-width: 48em) {
+      grid-template-columns: auto 40px;
+      grid-template-areas: "link arrow";
+    }
+  }
+
+  & div,
+  & svg {
+    justify-self: end;
+  }
+}
