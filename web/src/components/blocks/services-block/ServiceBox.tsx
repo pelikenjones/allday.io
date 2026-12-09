@@ -24,7 +24,8 @@ export function ServiceBox({
             image={image}
             alt={title ?? ""}
             fill
-            sizes="(min-width: 75em) 25vw, (min-width: 48em) 50vw, 100vw"
+            // Landscape images cover a square card, so they run wider than it
+            sizes="(min-width: 75em) 35vw, (min-width: 48em) 70vw, 100vw"
             style={{ objectFit: "cover" }}
           />
         </div>
