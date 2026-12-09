@@ -37,7 +37,7 @@ export function NavBar({ links, social }: NavBarProps) {
   }, [isOpen])
 
   return (
-    <div style={{ height: headroom.height }}>
+    <div role="banner" style={{ height: headroom.height }}>
       <div
         ref={headroomRef}
         className={cn(

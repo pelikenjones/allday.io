@@ -12,7 +12,7 @@ const builtAt = new Date(process.env.BUILD_TIME ?? Date.now())
 
 export function Footer() {
   return (
-    <>
+    <div role="contentinfo">
       <Wrapper hasGrid className={styles.wrapper}>
         <Container as="footer" className={styles.footer}>
           <div>
@@ -52,6 +52,6 @@ export function Footer() {
           </div>
         </div>
       </Wrapper>
-    </>
+    </div>
   )
 }
