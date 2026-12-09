@@ -142,7 +142,8 @@
   line-height: 1.5;
   text-decoration: none;
 
-  @media (min-width: 48em) {
+  /* Two-up cards on a tablet are no wider than a phone's */
+  @media (min-width: 62em) {
     font-size: 32px;
   }
 }
