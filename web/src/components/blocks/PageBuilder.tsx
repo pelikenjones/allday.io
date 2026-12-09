@@ -24,10 +24,12 @@ type PageBuilderProps = {
 export function PageBuilder({ blocks, skip = [] }: PageBuilderProps) {
   return blocks
     ?.filter((block) => !skip.includes(block._type))
-    .map((block) => <PageBlock key={block._key} block={block} />)
+    .map((block, index) => (
+      <PageBlock key={block._key} block={block} isFirst={index === 0} />
+    ))
 }
 
-function PageBlock({ block }: { block: Block }) {
+function PageBlock({ block, isFirst }: { block: Block; isFirst: boolean }) {
   switch (block._type) {
     case "heroHome":
       return <HeroHome {...block} />
@@ -46,7 +48,7 @@ function PageBlock({ block }: { block: Block }) {
     case "servicesBlock":
       return <ServicesBlock {...block} />
     case "caseStudiesBlock":
-      return <CaseStudiesBlock {...block} />
+      return <CaseStudiesBlock {...block} isFirst={isFirst} />
     case "reviewsBlock":
       return <ReviewsBlock {...block} />
     case "logoGrid":

@@ -6,7 +6,7 @@ import { HeadingBlock } from "@/components/elements/HeadingBlock"
 import { SanityImage } from "@/components/elements/SanityImage"
 import { Wrapper } from "@/components/elements/Wrapper"
 import { cn } from "@/lib/cn"
-import type { BlockProps } from "../types"
+import type { CaseStudiesBlockProps } from "./CaseStudiesBlock"
 import { cardColors } from "./cardColors"
 import styles from "./CaseStudyBlocks.module.css"
 
@@ -25,7 +25,8 @@ export function CaseStudyBlocks({
   isDark,
   button,
   layout,
-}: BlockProps<"caseStudiesBlock">) {
+  isFirst,
+}: CaseStudiesBlockProps) {
   const hasHeading = headingBlock?.heading || headingBlock?.subHeading
   const isFullBlock = layout === "fullBlock"
   const count = caseStudies?.length ?? 0
@@ -65,6 +66,7 @@ export function CaseStudyBlocks({
                           ? "(min-width: 75em) 50vw, 100vw"
                           : "(min-width: 48em) 50vw, 100vw"
                       }
+                      loading={isFirst && index === 0 ? "eager" : "lazy"}
                       style={{ objectFit: "cover" }}
                     />
                   </div>
