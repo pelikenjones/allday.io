@@ -700,7 +700,7 @@ export type SettingsQueryResult =
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: homePageQuery
-// Query: *[_id == "siteSettings"][0].homePage->{      _id,  _type,  title,  "slug": slug.current,  _type == "caseStudy" => {    "color": color.hex  },  blocks[]{    ...  }  }
+// Query: *[_id == "siteSettings"][0].homePage->{      _id,  _type,  title,  "slug": slug.current,  _type == "caseStudy" => {    "color": color.hex  },  blocks[]{      ...,  _type == "heroHome" => {    text[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }},    imageLeft{   asset->{    _id,    metadata {      lqip,      dimensions { width, height }    }  },  crop,  hotspot,  alt },    button{   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "heroBasic" => {    text[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }},    image{   asset->{    _id,    metadata {      lqip,      dimensions { width, height }    }  },  crop,  hotspot,  alt }  },  _type == "banner1" => {    button{   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "banner2" => {    button{   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "servicesBlock" => {    services[]->{      _id,      title,        "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ),      image{   asset->{    _id,    metadata {      lqip,      dimensions { width, height }    }  },  crop,  hotspot,  alt }    },    button{   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "caseStudiesBlock" => {    caseStudies[]->{      _id,      title,      projectType,      excerpt,      "color": color.hex,        "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ),      image{   asset->{    _id,    metadata {      lqip,      dimensions { width, height }    }  },  crop,  hotspot,  alt }    },    button{   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "reviewsBlock" => {    button{   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "gallery" => {    image[]{ _key,   asset->{    _id,    metadata {      lqip,      dimensions { width, height }    }  },  crop,  hotspot,  alt }  },  _type == "twoPanelText" => {    leftText[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }},    rightText[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }}  },  _type == "textBlockWithImage" => {    text[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }},    image{   asset->{    _id,    metadata {      lqip,      dimensions { width, height }    }  },  crop,  hotspot,  alt }  },  _type == "textBlockQuarters" => {    text[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }}  },  _type == "logoGrid" => {    logos[]{      ...,      image{   asset->{    _id,    metadata {      lqip,      dimensions { width, height }    }  },  crop,  hotspot,  alt }    },    button{   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "buttonsBlock" => {    buttons[]{ _key,   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "formContact" => {    sidebarText[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }}  },  _type == "steps" => {    steps[]{      ...,      text[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }}    }  }  }  }
 export type HomePageQueryResult = {
   _id: string
   _type: "page"
@@ -712,24 +712,54 @@ export type HomePageQueryResult = {
         _type: "banner1"
         headingBlock?: HeadingBlock
         description?: string
-        button?: Button
+        button: {
+          text: string | null
+          link: {
+            href: string | "/" | null
+          } | null
+          url: string | null
+          openNew: boolean | null
+          color:
+            "aloe" | "black" | "pulp" | "seal" | "watermelly" | "white" | null
+          isGhost: boolean | null
+          isOnDark: boolean | null
+        } | null
       }
     | {
         _key: string
         _type: "banner2"
         headingBlock?: HeadingBlock
         description?: string
-        button?: Button
+        button: {
+          text: string | null
+          link: {
+            href: string | "/" | null
+          } | null
+          url: string | null
+          openNew: boolean | null
+          color:
+            "aloe" | "black" | "pulp" | "seal" | "watermelly" | "white" | null
+          isGhost: boolean | null
+          isOnDark: boolean | null
+        } | null
       }
     | {
         _key: string
         _type: "buttonsBlock"
         headingBlock?: HeadingBlock
-        buttons?: Array<
-          {
-            _key: string
-          } & Button
-        >
+        buttons: Array<{
+          _key: string
+          text: string | null
+          link: {
+            href: string | "/" | null
+          } | null
+          url: string | null
+          openNew: boolean | null
+          color:
+            "aloe" | "black" | "pulp" | "seal" | "watermelly" | "white" | null
+          isGhost: boolean | null
+          isOnDark: boolean | null
+        }> | null
         isDark?: boolean
       }
     | {
@@ -737,12 +767,41 @@ export type HomePageQueryResult = {
         _type: "caseStudiesBlock"
         layout?: "fullBlock" | "row"
         headingBlock?: HeadingBlock
-        caseStudies?: Array<
-          {
-            _key: string
-          } & CaseStudyReference
-        >
-        button?: Button
+        caseStudies: Array<{
+          _id: string
+          title: string | null
+          projectType: string | null
+          excerpt: string | null
+          color: string | null
+          href: string | "/" | null
+          image: {
+            asset: {
+              _id: string
+              metadata: {
+                lqip: string | null
+                dimensions: {
+                  width: number | null
+                  height: number | null
+                } | null
+              } | null
+            } | null
+            crop: SanityImageCrop | null
+            hotspot: SanityImageHotspot | null
+            alt: string | null
+          } | null
+        }> | null
+        button: {
+          text: string | null
+          link: {
+            href: string | "/" | null
+          } | null
+          url: string | null
+          openNew: boolean | null
+          color:
+            "aloe" | "black" | "pulp" | "seal" | "watermelly" | "white" | null
+          isGhost: boolean | null
+          isOnDark: boolean | null
+        } | null
         isDark?: boolean
       }
     | {
@@ -750,24 +809,153 @@ export type HomePageQueryResult = {
         _type: "formContact"
         text?: string
         redirectLocation?: Slug
-        sidebarText?: RichText
+        sidebarText: Array<
+          | {
+              children?: Array<{
+                marks?: Array<string>
+                text?: string
+                _type: "span"
+                _key: string
+              }>
+              style?:
+                | "blockquote"
+                | "h1"
+                | "h2"
+                | "h3"
+                | "h4"
+                | "h5"
+                | "h6"
+                | "normal"
+              listItem?: "bullet" | "number"
+              markDefs?: Array<{
+                href?: string
+                _type: "link"
+                _key: string
+              }>
+              level?: number
+              _type: "block"
+              _key: string
+            }
+          | {
+              _key: string
+              _type: "button"
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            }
+          | {
+              _key: string
+              _type: "youtube"
+              url?: string
+            }
+        > | null
       }
     | {
         _key: string
         _type: "gallery"
         title?: string
-        image?: Array<
-          {
-            _key: string
-          } & ImageWithAlt
-        >
+        image: Array<{
+          _key: string
+          asset: {
+            _id: string
+            metadata: {
+              lqip: string | null
+              dimensions: {
+                width: number | null
+                height: number | null
+              } | null
+            } | null
+          } | null
+          crop: SanityImageCrop | null
+          hotspot: SanityImageHotspot | null
+          alt: string | null
+        }> | null
       }
     | {
         _key: string
         _type: "heroBasic"
         headingBlock?: HeadingBlock
-        text?: RichText
-        image?: ImageWithAlt
+        text: Array<
+          | {
+              children?: Array<{
+                marks?: Array<string>
+                text?: string
+                _type: "span"
+                _key: string
+              }>
+              style?:
+                | "blockquote"
+                | "h1"
+                | "h2"
+                | "h3"
+                | "h4"
+                | "h5"
+                | "h6"
+                | "normal"
+              listItem?: "bullet" | "number"
+              markDefs?: Array<{
+                href?: string
+                _type: "link"
+                _key: string
+              }>
+              level?: number
+              _type: "block"
+              _key: string
+            }
+          | {
+              _key: string
+              _type: "button"
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            }
+          | {
+              _key: string
+              _type: "youtube"
+              url?: string
+            }
+        > | null
+        image: {
+          asset: {
+            _id: string
+            metadata: {
+              lqip: string | null
+              dimensions: {
+                width: number | null
+                height: number | null
+              } | null
+            } | null
+          } | null
+          crop: SanityImageCrop | null
+          hotspot: SanityImageHotspot | null
+          alt: string | null
+        } | null
         imagePosition?: "center" | "fullSpan" | "left" | "right"
         isDark?: boolean
       }
@@ -777,24 +965,128 @@ export type HomePageQueryResult = {
         bigText?: string
         rotatingText?: Array<string>
         timeOnSlide?: number
-        text?: RichText
-        imageLeft?: ImageWithAlt
-        button?: Button
+        text: Array<
+          | {
+              children?: Array<{
+                marks?: Array<string>
+                text?: string
+                _type: "span"
+                _key: string
+              }>
+              style?:
+                | "blockquote"
+                | "h1"
+                | "h2"
+                | "h3"
+                | "h4"
+                | "h5"
+                | "h6"
+                | "normal"
+              listItem?: "bullet" | "number"
+              markDefs?: Array<{
+                href?: string
+                _type: "link"
+                _key: string
+              }>
+              level?: number
+              _type: "block"
+              _key: string
+            }
+          | {
+              _key: string
+              _type: "button"
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            }
+          | {
+              _key: string
+              _type: "youtube"
+              url?: string
+            }
+        > | null
+        imageLeft: {
+          asset: {
+            _id: string
+            metadata: {
+              lqip: string | null
+              dimensions: {
+                width: number | null
+                height: number | null
+              } | null
+            } | null
+          } | null
+          crop: SanityImageCrop | null
+          hotspot: SanityImageHotspot | null
+          alt: string | null
+        } | null
+        button: {
+          text: string | null
+          link: {
+            href: string | "/" | null
+          } | null
+          url: string | null
+          openNew: boolean | null
+          color:
+            "aloe" | "black" | "pulp" | "seal" | "watermelly" | "white" | null
+          isGhost: boolean | null
+          isOnDark: boolean | null
+        } | null
       }
     | {
         _key: string
         _type: "logoGrid"
         headingBlock?: HeadingBlock
-        logos?: Array<
-          {
-            _key: string
-          } & Logo
-        >
+        logos: Array<{
+          _key: string
+          _type: "logo"
+          name?: string
+          url?: string
+          image: {
+            asset: {
+              _id: string
+              metadata: {
+                lqip: string | null
+                dimensions: {
+                  width: number | null
+                  height: number | null
+                } | null
+              } | null
+            } | null
+            crop: SanityImageCrop | null
+            hotspot: SanityImageHotspot | null
+            alt: string | null
+          } | null
+        }> | null
         columns?: number
         rows?: number
         convertToBW?: boolean
         isDark?: boolean
-        button?: Button
+        button: {
+          text: string | null
+          link: {
+            href: string | "/" | null
+          } | null
+          url: string | null
+          openNew: boolean | null
+          color:
+            "aloe" | "black" | "pulp" | "seal" | "watermelly" | "white" | null
+          isGhost: boolean | null
+          isOnDark: boolean | null
+        } | null
       }
     | {
         _key: string
@@ -804,28 +1096,117 @@ export type HomePageQueryResult = {
             _key: string
           } & Review
         >
-        button?: Button
+        button: {
+          text: string | null
+          link: {
+            href: string | "/" | null
+          } | null
+          url: string | null
+          openNew: boolean | null
+          color:
+            "aloe" | "black" | "pulp" | "seal" | "watermelly" | "white" | null
+          isGhost: boolean | null
+          isOnDark: boolean | null
+        } | null
       }
     | {
         _key: string
         _type: "servicesBlock"
         headingBlock?: HeadingBlock
-        services?: Array<
-          {
-            _key: string
-          } & ServiceReference
-        >
-        button?: Button
+        services: Array<{
+          _id: string
+          title: string | null
+          href: string | "/" | null
+          image: {
+            asset: {
+              _id: string
+              metadata: {
+                lqip: string | null
+                dimensions: {
+                  width: number | null
+                  height: number | null
+                } | null
+              } | null
+            } | null
+            crop: SanityImageCrop | null
+            hotspot: SanityImageHotspot | null
+            alt: string | null
+          } | null
+        }> | null
+        button: {
+          text: string | null
+          link: {
+            href: string | "/" | null
+          } | null
+          url: string | null
+          openNew: boolean | null
+          color:
+            "aloe" | "black" | "pulp" | "seal" | "watermelly" | "white" | null
+          isGhost: boolean | null
+          isOnDark: boolean | null
+        } | null
       }
     | {
         _key: string
         _type: "steps"
         headingBlock?: HeadingBlock
-        steps?: Array<
-          {
-            _key: string
-          } & Step
-        >
+        steps: Array<{
+          _key: string
+          _type: "step"
+          text: Array<
+            | {
+                children?: Array<{
+                  marks?: Array<string>
+                  text?: string
+                  _type: "span"
+                  _key: string
+                }>
+                style?:
+                  | "blockquote"
+                  | "h1"
+                  | "h2"
+                  | "h3"
+                  | "h4"
+                  | "h5"
+                  | "h6"
+                  | "normal"
+                listItem?: "bullet" | "number"
+                markDefs?: Array<{
+                  href?: string
+                  _type: "link"
+                  _key: string
+                }>
+                level?: number
+                _type: "block"
+                _key: string
+              }
+            | {
+                _key: string
+                _type: "button"
+                text: string | null
+                link: {
+                  href: string | "/" | null
+                } | null
+                url: string | null
+                openNew: boolean | null
+                color:
+                  | "aloe"
+                  | "black"
+                  | "pulp"
+                  | "seal"
+                  | "watermelly"
+                  | "white"
+                  | null
+                isGhost: boolean | null
+                isOnDark: boolean | null
+              }
+            | {
+                _key: string
+                _type: "youtube"
+                url?: string
+              }
+          > | null
+        }> | null
         isDark?: boolean
         isActive?: boolean
       }
@@ -833,14 +1214,132 @@ export type HomePageQueryResult = {
         _key: string
         _type: "textBlockQuarters"
         heading?: string
-        text?: RichText
+        text: Array<
+          | {
+              children?: Array<{
+                marks?: Array<string>
+                text?: string
+                _type: "span"
+                _key: string
+              }>
+              style?:
+                | "blockquote"
+                | "h1"
+                | "h2"
+                | "h3"
+                | "h4"
+                | "h5"
+                | "h6"
+                | "normal"
+              listItem?: "bullet" | "number"
+              markDefs?: Array<{
+                href?: string
+                _type: "link"
+                _key: string
+              }>
+              level?: number
+              _type: "block"
+              _key: string
+            }
+          | {
+              _key: string
+              _type: "button"
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            }
+          | {
+              _key: string
+              _type: "youtube"
+              url?: string
+            }
+        > | null
         isDark?: boolean
       }
     | {
         _key: string
         _type: "textBlockWithImage"
-        text?: RichText
-        image?: ImageWithAlt
+        text: Array<
+          | {
+              children?: Array<{
+                marks?: Array<string>
+                text?: string
+                _type: "span"
+                _key: string
+              }>
+              style?:
+                | "blockquote"
+                | "h1"
+                | "h2"
+                | "h3"
+                | "h4"
+                | "h5"
+                | "h6"
+                | "normal"
+              listItem?: "bullet" | "number"
+              markDefs?: Array<{
+                href?: string
+                _type: "link"
+                _key: string
+              }>
+              level?: number
+              _type: "block"
+              _key: string
+            }
+          | {
+              _key: string
+              _type: "button"
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            }
+          | {
+              _key: string
+              _type: "youtube"
+              url?: string
+            }
+        > | null
+        image: {
+          asset: {
+            _id: string
+            metadata: {
+              lqip: string | null
+              dimensions: {
+                width: number | null
+                height: number | null
+              } | null
+            } | null
+          } | null
+          crop: SanityImageCrop | null
+          hotspot: SanityImageHotspot | null
+          alt: string | null
+        } | null
         video?: Youtube
         imagePosition?: "center" | "fullSpan" | "left" | "right"
         isDark?: boolean
@@ -849,8 +1348,112 @@ export type HomePageQueryResult = {
         _key: string
         _type: "twoPanelText"
         headingBlock?: HeadingBlock
-        leftText?: RichText
-        rightText?: RichText
+        leftText: Array<
+          | {
+              children?: Array<{
+                marks?: Array<string>
+                text?: string
+                _type: "span"
+                _key: string
+              }>
+              style?:
+                | "blockquote"
+                | "h1"
+                | "h2"
+                | "h3"
+                | "h4"
+                | "h5"
+                | "h6"
+                | "normal"
+              listItem?: "bullet" | "number"
+              markDefs?: Array<{
+                href?: string
+                _type: "link"
+                _key: string
+              }>
+              level?: number
+              _type: "block"
+              _key: string
+            }
+          | {
+              _key: string
+              _type: "button"
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            }
+          | {
+              _key: string
+              _type: "youtube"
+              url?: string
+            }
+        > | null
+        rightText: Array<
+          | {
+              children?: Array<{
+                marks?: Array<string>
+                text?: string
+                _type: "span"
+                _key: string
+              }>
+              style?:
+                | "blockquote"
+                | "h1"
+                | "h2"
+                | "h3"
+                | "h4"
+                | "h5"
+                | "h6"
+                | "normal"
+              listItem?: "bullet" | "number"
+              markDefs?: Array<{
+                href?: string
+                _type: "link"
+                _key: string
+              }>
+              level?: number
+              _type: "block"
+              _key: string
+            }
+          | {
+              _key: string
+              _type: "button"
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            }
+          | {
+              _key: string
+              _type: "youtube"
+              url?: string
+            }
+        > | null
         isDark?: boolean
       }
   > | null
@@ -858,7 +1461,7 @@ export type HomePageQueryResult = {
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: pageQuery
-// Query: *[_type in ["page", "service", "caseStudy"] && slug.current == $slug][0]{      _id,  _type,  title,  "slug": slug.current,  _type == "caseStudy" => {    "color": color.hex  },  blocks[]{    ...  }  }
+// Query: *[_type in ["page", "service", "caseStudy"] && slug.current == $slug][0]{      _id,  _type,  title,  "slug": slug.current,  _type == "caseStudy" => {    "color": color.hex  },  blocks[]{      ...,  _type == "heroHome" => {    text[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }},    imageLeft{   asset->{    _id,    metadata {      lqip,      dimensions { width, height }    }  },  crop,  hotspot,  alt },    button{   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "heroBasic" => {    text[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }},    image{   asset->{    _id,    metadata {      lqip,      dimensions { width, height }    }  },  crop,  hotspot,  alt }  },  _type == "banner1" => {    button{   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "banner2" => {    button{   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "servicesBlock" => {    services[]->{      _id,      title,        "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ),      image{   asset->{    _id,    metadata {      lqip,      dimensions { width, height }    }  },  crop,  hotspot,  alt }    },    button{   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "caseStudiesBlock" => {    caseStudies[]->{      _id,      title,      projectType,      excerpt,      "color": color.hex,        "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ),      image{   asset->{    _id,    metadata {      lqip,      dimensions { width, height }    }  },  crop,  hotspot,  alt }    },    button{   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "reviewsBlock" => {    button{   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "gallery" => {    image[]{ _key,   asset->{    _id,    metadata {      lqip,      dimensions { width, height }    }  },  crop,  hotspot,  alt }  },  _type == "twoPanelText" => {    leftText[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }},    rightText[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }}  },  _type == "textBlockWithImage" => {    text[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }},    image{   asset->{    _id,    metadata {      lqip,      dimensions { width, height }    }  },  crop,  hotspot,  alt }  },  _type == "textBlockQuarters" => {    text[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }}  },  _type == "logoGrid" => {    logos[]{      ...,      image{   asset->{    _id,    metadata {      lqip,      dimensions { width, height }    }  },  crop,  hotspot,  alt }    },    button{   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "buttonsBlock" => {    buttons[]{ _key,   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }  },  _type == "formContact" => {    sidebarText[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }}  },  _type == "steps" => {    steps[]{      ...,      text[]{  ...,  _type == "button" => {   text,  link->{   "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  ) },  url,  openNew,  color,  isGhost,  isOnDark }}    }  }  }  }
 export type PageQueryResult =
   | {
       _id: string
@@ -872,24 +1475,72 @@ export type PageQueryResult =
             _type: "banner1"
             headingBlock?: HeadingBlock
             description?: string
-            button?: Button
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "banner2"
             headingBlock?: HeadingBlock
             description?: string
-            button?: Button
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "buttonsBlock"
             headingBlock?: HeadingBlock
-            buttons?: Array<
-              {
-                _key: string
-              } & Button
-            >
+            buttons: Array<{
+              _key: string
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            }> | null
             isDark?: boolean
           }
         | {
@@ -897,12 +1548,47 @@ export type PageQueryResult =
             _type: "caseStudiesBlock"
             layout?: "fullBlock" | "row"
             headingBlock?: HeadingBlock
-            caseStudies?: Array<
-              {
-                _key: string
-              } & CaseStudyReference
-            >
-            button?: Button
+            caseStudies: Array<{
+              _id: string
+              title: string | null
+              projectType: string | null
+              excerpt: string | null
+              color: string | null
+              href: string | "/" | null
+              image: {
+                asset: {
+                  _id: string
+                  metadata: {
+                    lqip: string | null
+                    dimensions: {
+                      width: number | null
+                      height: number | null
+                    } | null
+                  } | null
+                } | null
+                crop: SanityImageCrop | null
+                hotspot: SanityImageHotspot | null
+                alt: string | null
+              } | null
+            }> | null
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
             isDark?: boolean
           }
         | {
@@ -910,24 +1596,153 @@ export type PageQueryResult =
             _type: "formContact"
             text?: string
             redirectLocation?: Slug
-            sidebarText?: RichText
+            sidebarText: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
           }
         | {
             _key: string
             _type: "gallery"
             title?: string
-            image?: Array<
-              {
-                _key: string
-              } & ImageWithAlt
-            >
+            image: Array<{
+              _key: string
+              asset: {
+                _id: string
+                metadata: {
+                  lqip: string | null
+                  dimensions: {
+                    width: number | null
+                    height: number | null
+                  } | null
+                } | null
+              } | null
+              crop: SanityImageCrop | null
+              hotspot: SanityImageHotspot | null
+              alt: string | null
+            }> | null
           }
         | {
             _key: string
             _type: "heroBasic"
             headingBlock?: HeadingBlock
-            text?: RichText
-            image?: ImageWithAlt
+            text: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
+            image: {
+              asset: {
+                _id: string
+                metadata: {
+                  lqip: string | null
+                  dimensions: {
+                    width: number | null
+                    height: number | null
+                  } | null
+                } | null
+              } | null
+              crop: SanityImageCrop | null
+              hotspot: SanityImageHotspot | null
+              alt: string | null
+            } | null
             imagePosition?: "center" | "fullSpan" | "left" | "right"
             isDark?: boolean
           }
@@ -937,24 +1752,140 @@ export type PageQueryResult =
             bigText?: string
             rotatingText?: Array<string>
             timeOnSlide?: number
-            text?: RichText
-            imageLeft?: ImageWithAlt
-            button?: Button
+            text: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
+            imageLeft: {
+              asset: {
+                _id: string
+                metadata: {
+                  lqip: string | null
+                  dimensions: {
+                    width: number | null
+                    height: number | null
+                  } | null
+                } | null
+              } | null
+              crop: SanityImageCrop | null
+              hotspot: SanityImageHotspot | null
+              alt: string | null
+            } | null
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "logoGrid"
             headingBlock?: HeadingBlock
-            logos?: Array<
-              {
-                _key: string
-              } & Logo
-            >
+            logos: Array<{
+              _key: string
+              _type: "logo"
+              name?: string
+              url?: string
+              image: {
+                asset: {
+                  _id: string
+                  metadata: {
+                    lqip: string | null
+                    dimensions: {
+                      width: number | null
+                      height: number | null
+                    } | null
+                  } | null
+                } | null
+                crop: SanityImageCrop | null
+                hotspot: SanityImageHotspot | null
+                alt: string | null
+              } | null
+            }> | null
             columns?: number
             rows?: number
             convertToBW?: boolean
             isDark?: boolean
-            button?: Button
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
@@ -964,28 +1895,129 @@ export type PageQueryResult =
                 _key: string
               } & Review
             >
-            button?: Button
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "servicesBlock"
             headingBlock?: HeadingBlock
-            services?: Array<
-              {
-                _key: string
-              } & ServiceReference
-            >
-            button?: Button
+            services: Array<{
+              _id: string
+              title: string | null
+              href: string | "/" | null
+              image: {
+                asset: {
+                  _id: string
+                  metadata: {
+                    lqip: string | null
+                    dimensions: {
+                      width: number | null
+                      height: number | null
+                    } | null
+                  } | null
+                } | null
+                crop: SanityImageCrop | null
+                hotspot: SanityImageHotspot | null
+                alt: string | null
+              } | null
+            }> | null
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "steps"
             headingBlock?: HeadingBlock
-            steps?: Array<
-              {
-                _key: string
-              } & Step
-            >
+            steps: Array<{
+              _key: string
+              _type: "step"
+              text: Array<
+                | {
+                    children?: Array<{
+                      marks?: Array<string>
+                      text?: string
+                      _type: "span"
+                      _key: string
+                    }>
+                    style?:
+                      | "blockquote"
+                      | "h1"
+                      | "h2"
+                      | "h3"
+                      | "h4"
+                      | "h5"
+                      | "h6"
+                      | "normal"
+                    listItem?: "bullet" | "number"
+                    markDefs?: Array<{
+                      href?: string
+                      _type: "link"
+                      _key: string
+                    }>
+                    level?: number
+                    _type: "block"
+                    _key: string
+                  }
+                | {
+                    _key: string
+                    _type: "button"
+                    text: string | null
+                    link: {
+                      href: string | "/" | null
+                    } | null
+                    url: string | null
+                    openNew: boolean | null
+                    color:
+                      | "aloe"
+                      | "black"
+                      | "pulp"
+                      | "seal"
+                      | "watermelly"
+                      | "white"
+                      | null
+                    isGhost: boolean | null
+                    isOnDark: boolean | null
+                  }
+                | {
+                    _key: string
+                    _type: "youtube"
+                    url?: string
+                  }
+              > | null
+            }> | null
             isDark?: boolean
             isActive?: boolean
           }
@@ -993,14 +2025,132 @@ export type PageQueryResult =
             _key: string
             _type: "textBlockQuarters"
             heading?: string
-            text?: RichText
+            text: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
             isDark?: boolean
           }
         | {
             _key: string
             _type: "textBlockWithImage"
-            text?: RichText
-            image?: ImageWithAlt
+            text: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
+            image: {
+              asset: {
+                _id: string
+                metadata: {
+                  lqip: string | null
+                  dimensions: {
+                    width: number | null
+                    height: number | null
+                  } | null
+                } | null
+              } | null
+              crop: SanityImageCrop | null
+              hotspot: SanityImageHotspot | null
+              alt: string | null
+            } | null
             video?: Youtube
             imagePosition?: "center" | "fullSpan" | "left" | "right"
             isDark?: boolean
@@ -1009,8 +2159,112 @@ export type PageQueryResult =
             _key: string
             _type: "twoPanelText"
             headingBlock?: HeadingBlock
-            leftText?: RichText
-            rightText?: RichText
+            leftText: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
+            rightText: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
             isDark?: boolean
           }
       > | null
@@ -1026,24 +2280,72 @@ export type PageQueryResult =
             _type: "banner1"
             headingBlock?: HeadingBlock
             description?: string
-            button?: Button
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "banner2"
             headingBlock?: HeadingBlock
             description?: string
-            button?: Button
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "buttonsBlock"
             headingBlock?: HeadingBlock
-            buttons?: Array<
-              {
-                _key: string
-              } & Button
-            >
+            buttons: Array<{
+              _key: string
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            }> | null
             isDark?: boolean
           }
         | {
@@ -1051,12 +2353,47 @@ export type PageQueryResult =
             _type: "caseStudiesBlock"
             layout?: "fullBlock" | "row"
             headingBlock?: HeadingBlock
-            caseStudies?: Array<
-              {
-                _key: string
-              } & CaseStudyReference
-            >
-            button?: Button
+            caseStudies: Array<{
+              _id: string
+              title: string | null
+              projectType: string | null
+              excerpt: string | null
+              color: string | null
+              href: string | "/" | null
+              image: {
+                asset: {
+                  _id: string
+                  metadata: {
+                    lqip: string | null
+                    dimensions: {
+                      width: number | null
+                      height: number | null
+                    } | null
+                  } | null
+                } | null
+                crop: SanityImageCrop | null
+                hotspot: SanityImageHotspot | null
+                alt: string | null
+              } | null
+            }> | null
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
             isDark?: boolean
           }
         | {
@@ -1064,24 +2401,153 @@ export type PageQueryResult =
             _type: "formContact"
             text?: string
             redirectLocation?: Slug
-            sidebarText?: RichText
+            sidebarText: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
           }
         | {
             _key: string
             _type: "gallery"
             title?: string
-            image?: Array<
-              {
-                _key: string
-              } & ImageWithAlt
-            >
+            image: Array<{
+              _key: string
+              asset: {
+                _id: string
+                metadata: {
+                  lqip: string | null
+                  dimensions: {
+                    width: number | null
+                    height: number | null
+                  } | null
+                } | null
+              } | null
+              crop: SanityImageCrop | null
+              hotspot: SanityImageHotspot | null
+              alt: string | null
+            }> | null
           }
         | {
             _key: string
             _type: "heroBasic"
             headingBlock?: HeadingBlock
-            text?: RichText
-            image?: ImageWithAlt
+            text: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
+            image: {
+              asset: {
+                _id: string
+                metadata: {
+                  lqip: string | null
+                  dimensions: {
+                    width: number | null
+                    height: number | null
+                  } | null
+                } | null
+              } | null
+              crop: SanityImageCrop | null
+              hotspot: SanityImageHotspot | null
+              alt: string | null
+            } | null
             imagePosition?: "center" | "fullSpan" | "left" | "right"
             isDark?: boolean
           }
@@ -1091,24 +2557,140 @@ export type PageQueryResult =
             bigText?: string
             rotatingText?: Array<string>
             timeOnSlide?: number
-            text?: RichText
-            imageLeft?: ImageWithAlt
-            button?: Button
+            text: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
+            imageLeft: {
+              asset: {
+                _id: string
+                metadata: {
+                  lqip: string | null
+                  dimensions: {
+                    width: number | null
+                    height: number | null
+                  } | null
+                } | null
+              } | null
+              crop: SanityImageCrop | null
+              hotspot: SanityImageHotspot | null
+              alt: string | null
+            } | null
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "logoGrid"
             headingBlock?: HeadingBlock
-            logos?: Array<
-              {
-                _key: string
-              } & Logo
-            >
+            logos: Array<{
+              _key: string
+              _type: "logo"
+              name?: string
+              url?: string
+              image: {
+                asset: {
+                  _id: string
+                  metadata: {
+                    lqip: string | null
+                    dimensions: {
+                      width: number | null
+                      height: number | null
+                    } | null
+                  } | null
+                } | null
+                crop: SanityImageCrop | null
+                hotspot: SanityImageHotspot | null
+                alt: string | null
+              } | null
+            }> | null
             columns?: number
             rows?: number
             convertToBW?: boolean
             isDark?: boolean
-            button?: Button
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
@@ -1118,28 +2700,129 @@ export type PageQueryResult =
                 _key: string
               } & Review
             >
-            button?: Button
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "servicesBlock"
             headingBlock?: HeadingBlock
-            services?: Array<
-              {
-                _key: string
-              } & ServiceReference
-            >
-            button?: Button
+            services: Array<{
+              _id: string
+              title: string | null
+              href: string | "/" | null
+              image: {
+                asset: {
+                  _id: string
+                  metadata: {
+                    lqip: string | null
+                    dimensions: {
+                      width: number | null
+                      height: number | null
+                    } | null
+                  } | null
+                } | null
+                crop: SanityImageCrop | null
+                hotspot: SanityImageHotspot | null
+                alt: string | null
+              } | null
+            }> | null
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "steps"
             headingBlock?: HeadingBlock
-            steps?: Array<
-              {
-                _key: string
-              } & Step
-            >
+            steps: Array<{
+              _key: string
+              _type: "step"
+              text: Array<
+                | {
+                    children?: Array<{
+                      marks?: Array<string>
+                      text?: string
+                      _type: "span"
+                      _key: string
+                    }>
+                    style?:
+                      | "blockquote"
+                      | "h1"
+                      | "h2"
+                      | "h3"
+                      | "h4"
+                      | "h5"
+                      | "h6"
+                      | "normal"
+                    listItem?: "bullet" | "number"
+                    markDefs?: Array<{
+                      href?: string
+                      _type: "link"
+                      _key: string
+                    }>
+                    level?: number
+                    _type: "block"
+                    _key: string
+                  }
+                | {
+                    _key: string
+                    _type: "button"
+                    text: string | null
+                    link: {
+                      href: string | "/" | null
+                    } | null
+                    url: string | null
+                    openNew: boolean | null
+                    color:
+                      | "aloe"
+                      | "black"
+                      | "pulp"
+                      | "seal"
+                      | "watermelly"
+                      | "white"
+                      | null
+                    isGhost: boolean | null
+                    isOnDark: boolean | null
+                  }
+                | {
+                    _key: string
+                    _type: "youtube"
+                    url?: string
+                  }
+              > | null
+            }> | null
             isDark?: boolean
             isActive?: boolean
           }
@@ -1147,14 +2830,132 @@ export type PageQueryResult =
             _key: string
             _type: "textBlockQuarters"
             heading?: string
-            text?: RichText
+            text: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
             isDark?: boolean
           }
         | {
             _key: string
             _type: "textBlockWithImage"
-            text?: RichText
-            image?: ImageWithAlt
+            text: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
+            image: {
+              asset: {
+                _id: string
+                metadata: {
+                  lqip: string | null
+                  dimensions: {
+                    width: number | null
+                    height: number | null
+                  } | null
+                } | null
+              } | null
+              crop: SanityImageCrop | null
+              hotspot: SanityImageHotspot | null
+              alt: string | null
+            } | null
             video?: Youtube
             imagePosition?: "center" | "fullSpan" | "left" | "right"
             isDark?: boolean
@@ -1163,8 +2964,112 @@ export type PageQueryResult =
             _key: string
             _type: "twoPanelText"
             headingBlock?: HeadingBlock
-            leftText?: RichText
-            rightText?: RichText
+            leftText: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
+            rightText: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
             isDark?: boolean
           }
       > | null
@@ -1180,24 +3085,72 @@ export type PageQueryResult =
             _type: "banner1"
             headingBlock?: HeadingBlock
             description?: string
-            button?: Button
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "banner2"
             headingBlock?: HeadingBlock
             description?: string
-            button?: Button
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "buttonsBlock"
             headingBlock?: HeadingBlock
-            buttons?: Array<
-              {
-                _key: string
-              } & Button
-            >
+            buttons: Array<{
+              _key: string
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            }> | null
             isDark?: boolean
           }
         | {
@@ -1205,12 +3158,47 @@ export type PageQueryResult =
             _type: "caseStudiesBlock"
             layout?: "fullBlock" | "row"
             headingBlock?: HeadingBlock
-            caseStudies?: Array<
-              {
-                _key: string
-              } & CaseStudyReference
-            >
-            button?: Button
+            caseStudies: Array<{
+              _id: string
+              title: string | null
+              projectType: string | null
+              excerpt: string | null
+              color: string | null
+              href: string | "/" | null
+              image: {
+                asset: {
+                  _id: string
+                  metadata: {
+                    lqip: string | null
+                    dimensions: {
+                      width: number | null
+                      height: number | null
+                    } | null
+                  } | null
+                } | null
+                crop: SanityImageCrop | null
+                hotspot: SanityImageHotspot | null
+                alt: string | null
+              } | null
+            }> | null
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
             isDark?: boolean
           }
         | {
@@ -1218,24 +3206,153 @@ export type PageQueryResult =
             _type: "formContact"
             text?: string
             redirectLocation?: Slug
-            sidebarText?: RichText
+            sidebarText: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
           }
         | {
             _key: string
             _type: "gallery"
             title?: string
-            image?: Array<
-              {
-                _key: string
-              } & ImageWithAlt
-            >
+            image: Array<{
+              _key: string
+              asset: {
+                _id: string
+                metadata: {
+                  lqip: string | null
+                  dimensions: {
+                    width: number | null
+                    height: number | null
+                  } | null
+                } | null
+              } | null
+              crop: SanityImageCrop | null
+              hotspot: SanityImageHotspot | null
+              alt: string | null
+            }> | null
           }
         | {
             _key: string
             _type: "heroBasic"
             headingBlock?: HeadingBlock
-            text?: RichText
-            image?: ImageWithAlt
+            text: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
+            image: {
+              asset: {
+                _id: string
+                metadata: {
+                  lqip: string | null
+                  dimensions: {
+                    width: number | null
+                    height: number | null
+                  } | null
+                } | null
+              } | null
+              crop: SanityImageCrop | null
+              hotspot: SanityImageHotspot | null
+              alt: string | null
+            } | null
             imagePosition?: "center" | "fullSpan" | "left" | "right"
             isDark?: boolean
           }
@@ -1245,24 +3362,140 @@ export type PageQueryResult =
             bigText?: string
             rotatingText?: Array<string>
             timeOnSlide?: number
-            text?: RichText
-            imageLeft?: ImageWithAlt
-            button?: Button
+            text: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
+            imageLeft: {
+              asset: {
+                _id: string
+                metadata: {
+                  lqip: string | null
+                  dimensions: {
+                    width: number | null
+                    height: number | null
+                  } | null
+                } | null
+              } | null
+              crop: SanityImageCrop | null
+              hotspot: SanityImageHotspot | null
+              alt: string | null
+            } | null
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "logoGrid"
             headingBlock?: HeadingBlock
-            logos?: Array<
-              {
-                _key: string
-              } & Logo
-            >
+            logos: Array<{
+              _key: string
+              _type: "logo"
+              name?: string
+              url?: string
+              image: {
+                asset: {
+                  _id: string
+                  metadata: {
+                    lqip: string | null
+                    dimensions: {
+                      width: number | null
+                      height: number | null
+                    } | null
+                  } | null
+                } | null
+                crop: SanityImageCrop | null
+                hotspot: SanityImageHotspot | null
+                alt: string | null
+              } | null
+            }> | null
             columns?: number
             rows?: number
             convertToBW?: boolean
             isDark?: boolean
-            button?: Button
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
@@ -1272,28 +3505,129 @@ export type PageQueryResult =
                 _key: string
               } & Review
             >
-            button?: Button
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "servicesBlock"
             headingBlock?: HeadingBlock
-            services?: Array<
-              {
-                _key: string
-              } & ServiceReference
-            >
-            button?: Button
+            services: Array<{
+              _id: string
+              title: string | null
+              href: string | "/" | null
+              image: {
+                asset: {
+                  _id: string
+                  metadata: {
+                    lqip: string | null
+                    dimensions: {
+                      width: number | null
+                      height: number | null
+                    } | null
+                  } | null
+                } | null
+                crop: SanityImageCrop | null
+                hotspot: SanityImageHotspot | null
+                alt: string | null
+              } | null
+            }> | null
+            button: {
+              text: string | null
+              link: {
+                href: string | "/" | null
+              } | null
+              url: string | null
+              openNew: boolean | null
+              color:
+                | "aloe"
+                | "black"
+                | "pulp"
+                | "seal"
+                | "watermelly"
+                | "white"
+                | null
+              isGhost: boolean | null
+              isOnDark: boolean | null
+            } | null
           }
         | {
             _key: string
             _type: "steps"
             headingBlock?: HeadingBlock
-            steps?: Array<
-              {
-                _key: string
-              } & Step
-            >
+            steps: Array<{
+              _key: string
+              _type: "step"
+              text: Array<
+                | {
+                    children?: Array<{
+                      marks?: Array<string>
+                      text?: string
+                      _type: "span"
+                      _key: string
+                    }>
+                    style?:
+                      | "blockquote"
+                      | "h1"
+                      | "h2"
+                      | "h3"
+                      | "h4"
+                      | "h5"
+                      | "h6"
+                      | "normal"
+                    listItem?: "bullet" | "number"
+                    markDefs?: Array<{
+                      href?: string
+                      _type: "link"
+                      _key: string
+                    }>
+                    level?: number
+                    _type: "block"
+                    _key: string
+                  }
+                | {
+                    _key: string
+                    _type: "button"
+                    text: string | null
+                    link: {
+                      href: string | "/" | null
+                    } | null
+                    url: string | null
+                    openNew: boolean | null
+                    color:
+                      | "aloe"
+                      | "black"
+                      | "pulp"
+                      | "seal"
+                      | "watermelly"
+                      | "white"
+                      | null
+                    isGhost: boolean | null
+                    isOnDark: boolean | null
+                  }
+                | {
+                    _key: string
+                    _type: "youtube"
+                    url?: string
+                  }
+              > | null
+            }> | null
             isDark?: boolean
             isActive?: boolean
           }
@@ -1301,14 +3635,132 @@ export type PageQueryResult =
             _key: string
             _type: "textBlockQuarters"
             heading?: string
-            text?: RichText
+            text: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
             isDark?: boolean
           }
         | {
             _key: string
             _type: "textBlockWithImage"
-            text?: RichText
-            image?: ImageWithAlt
+            text: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
+            image: {
+              asset: {
+                _id: string
+                metadata: {
+                  lqip: string | null
+                  dimensions: {
+                    width: number | null
+                    height: number | null
+                  } | null
+                } | null
+              } | null
+              crop: SanityImageCrop | null
+              hotspot: SanityImageHotspot | null
+              alt: string | null
+            } | null
             video?: Youtube
             imagePosition?: "center" | "fullSpan" | "left" | "right"
             isDark?: boolean
@@ -1317,8 +3769,112 @@ export type PageQueryResult =
             _key: string
             _type: "twoPanelText"
             headingBlock?: HeadingBlock
-            leftText?: RichText
-            rightText?: RichText
+            leftText: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
+            rightText: Array<
+              | {
+                  children?: Array<{
+                    marks?: Array<string>
+                    text?: string
+                    _type: "span"
+                    _key: string
+                  }>
+                  style?:
+                    | "blockquote"
+                    | "h1"
+                    | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "normal"
+                  listItem?: "bullet" | "number"
+                  markDefs?: Array<{
+                    href?: string
+                    _type: "link"
+                    _key: string
+                  }>
+                  level?: number
+                  _type: "block"
+                  _key: string
+                }
+              | {
+                  _key: string
+                  _type: "button"
+                  text: string | null
+                  link: {
+                    href: string | "/" | null
+                  } | null
+                  url: string | null
+                  openNew: boolean | null
+                  color:
+                    | "aloe"
+                    | "black"
+                    | "pulp"
+                    | "seal"
+                    | "watermelly"
+                    | "white"
+                    | null
+                  isGhost: boolean | null
+                  isOnDark: boolean | null
+                }
+              | {
+                  _key: string
+                  _type: "youtube"
+                  url?: string
+                }
+            > | null
             isDark?: boolean
           }
       > | null
@@ -1350,8 +3906,8 @@ export type ProjectPaginationQueryResult = {
 declare global {
   interface SanityQueries {
     '\n  *[_id == "siteSettings"][0]{\n    navLinks[]->{\n      _id,\n      title,\n      "slug": slug.current,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n\n    },\n    socialMediaHandle\n  }\n': SettingsQueryResult
-    '\n  *[_id == "siteSettings"][0].homePage->{\n    \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  _type == "caseStudy" => {\n    "color": color.hex\n  },\n  blocks[]{\n    ...\n  }\n\n  }\n': HomePageQueryResult
-    '\n  *[_type in ["page", "service", "caseStudy"] && slug.current == $slug][0]{\n    \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  _type == "caseStudy" => {\n    "color": color.hex\n  },\n  blocks[]{\n    ...\n  }\n\n  }\n': PageQueryResult
+    '\n  *[_id == "siteSettings"][0].homePage->{\n    \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  _type == "caseStudy" => {\n    "color": color.hex\n  },\n  blocks[]{\n    \n  ...,\n  _type == "heroHome" => {\n    text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n},\n    imageLeft{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n },\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "heroBasic" => {\n    text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n},\n    image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n  },\n  _type == "banner1" => {\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "banner2" => {\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "servicesBlock" => {\n    services[]->{\n      _id,\n      title,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n,\n      image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n    },\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "caseStudiesBlock" => {\n    caseStudies[]->{\n      _id,\n      title,\n      projectType,\n      excerpt,\n      "color": color.hex,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n,\n      image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n    },\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "reviewsBlock" => {\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "gallery" => {\n    image[]{ _key, \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n  },\n  _type == "twoPanelText" => {\n    leftText[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n},\n    rightText[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n}\n  },\n  _type == "textBlockWithImage" => {\n    text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n},\n    image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n  },\n  _type == "textBlockQuarters" => {\n    text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n}\n  },\n  _type == "logoGrid" => {\n    logos[]{\n      ...,\n      image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n    },\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "buttonsBlock" => {\n    buttons[]{ _key, \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "formContact" => {\n    sidebarText[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n}\n  },\n  _type == "steps" => {\n    steps[]{\n      ...,\n      text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n}\n    }\n  }\n\n  }\n\n  }\n': HomePageQueryResult
+    '\n  *[_type in ["page", "service", "caseStudy"] && slug.current == $slug][0]{\n    \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  _type == "caseStudy" => {\n    "color": color.hex\n  },\n  blocks[]{\n    \n  ...,\n  _type == "heroHome" => {\n    text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n},\n    imageLeft{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n },\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "heroBasic" => {\n    text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n},\n    image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n  },\n  _type == "banner1" => {\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "banner2" => {\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "servicesBlock" => {\n    services[]->{\n      _id,\n      title,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n,\n      image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n    },\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "caseStudiesBlock" => {\n    caseStudies[]->{\n      _id,\n      title,\n      projectType,\n      excerpt,\n      "color": color.hex,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n,\n      image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n    },\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "reviewsBlock" => {\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "gallery" => {\n    image[]{ _key, \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n  },\n  _type == "twoPanelText" => {\n    leftText[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n},\n    rightText[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n}\n  },\n  _type == "textBlockWithImage" => {\n    text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n},\n    image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n  },\n  _type == "textBlockQuarters" => {\n    text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n}\n  },\n  _type == "logoGrid" => {\n    logos[]{\n      ...,\n      image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n    },\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "buttonsBlock" => {\n    buttons[]{ _key, \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "formContact" => {\n    sidebarText[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n}\n  },\n  _type == "steps" => {\n    steps[]{\n      ...,\n      text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n}\n    }\n  }\n\n  }\n\n  }\n': PageQueryResult
     '\n  *[\n    _type in ["page", "service", "caseStudy"]\n    && defined(slug.current)\n    && _id != *[_id == "siteSettings"][0].homePage._ref\n  ].slug.current\n': PathsQueryResult
     '\n  {\n    "previous": *[_type == "caseStudy" && slug.current == $previousSlug][0]{\n      title,\n      "color": color.hex,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n\n    },\n    "next": *[_type == "caseStudy" && slug.current == $nextSlug][0]{\n      title,\n      "color": color.hex,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n\n    }\n  }\n': ProjectPaginationQueryResult
   }

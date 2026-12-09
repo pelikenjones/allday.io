@@ -32,6 +32,88 @@ export const buttonFields = /* groq */ `
   isOnDark
 `
 
+// Rich text can hold buttons, whose links need resolving.
+const richText = /* groq */ `[]{
+  ...,
+  _type == "button" => { ${buttonFields} }
+}`
+
+const blockFields = /* groq */ `
+  ...,
+  _type == "heroHome" => {
+    text${richText},
+    imageLeft{ ${imageFields} },
+    button{ ${buttonFields} }
+  },
+  _type == "heroBasic" => {
+    text${richText},
+    image{ ${imageFields} }
+  },
+  _type == "banner1" => {
+    button{ ${buttonFields} }
+  },
+  _type == "banner2" => {
+    button{ ${buttonFields} }
+  },
+  _type == "servicesBlock" => {
+    services[]->{
+      _id,
+      title,
+      ${href},
+      image{ ${imageFields} }
+    },
+    button{ ${buttonFields} }
+  },
+  _type == "caseStudiesBlock" => {
+    caseStudies[]->{
+      _id,
+      title,
+      projectType,
+      excerpt,
+      "color": color.hex,
+      ${href},
+      image{ ${imageFields} }
+    },
+    button{ ${buttonFields} }
+  },
+  _type == "reviewsBlock" => {
+    button{ ${buttonFields} }
+  },
+  _type == "gallery" => {
+    image[]{ _key, ${imageFields} }
+  },
+  _type == "twoPanelText" => {
+    leftText${richText},
+    rightText${richText}
+  },
+  _type == "textBlockWithImage" => {
+    text${richText},
+    image{ ${imageFields} }
+  },
+  _type == "textBlockQuarters" => {
+    text${richText}
+  },
+  _type == "logoGrid" => {
+    logos[]{
+      ...,
+      image{ ${imageFields} }
+    },
+    button{ ${buttonFields} }
+  },
+  _type == "buttonsBlock" => {
+    buttons[]{ _key, ${buttonFields} }
+  },
+  _type == "formContact" => {
+    sidebarText${richText}
+  },
+  _type == "steps" => {
+    steps[]{
+      ...,
+      text${richText}
+    }
+  }
+`
+
 const pageFields = /* groq */ `
   _id,
   _type,
@@ -41,7 +123,7 @@ const pageFields = /* groq */ `
     "color": color.hex
   },
   blocks[]{
-    ...
+    ${blockFields}
   }
 `
 
