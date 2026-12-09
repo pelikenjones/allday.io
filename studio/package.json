@@ -7,7 +7,8 @@
     "dev": "sanity dev",
     "build": "sanity build",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "migrate:export": "node migrations/migrate-export.ts"
   },
   "dependencies": {
     "@sanity/color-input": "^7.0.1",
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "eslint": "^9.39.5",
     "typescript": "^6.0.3",
