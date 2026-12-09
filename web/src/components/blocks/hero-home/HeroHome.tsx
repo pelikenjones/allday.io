@@ -19,7 +19,13 @@ export function HeroHome({
       <section className={styles.split}>
         {imageLeft && (
           <div className={styles.image}>
-            <SanityImage image={imageLeft} fill sizes="100vw" />
+            <SanityImage
+              image={imageLeft}
+              fill
+              sizes="100vw"
+              loading="eager"
+              fetchPriority="high"
+            />
           </div>
         )}
         <div className={styles.text}>

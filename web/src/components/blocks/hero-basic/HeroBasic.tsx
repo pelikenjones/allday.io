@@ -44,7 +44,17 @@ export function HeroBasic({
         className={cn(styles.image, className)}
         style={{ aspectRatio: aspectRatio ?? `${width ?? 1} / ${height ?? 1}` }}
       >
-        <SanityImage image={image} fill sizes="100vw" />
+        <SanityImage
+          image={image}
+          fill
+          sizes={
+            imagePosition === "left" || imagePosition === "right"
+              ? "(min-width: 48em) 50vw, 100vw"
+              : "100vw"
+          }
+          loading="eager"
+          fetchPriority="high"
+        />
       </div>
     )
   }

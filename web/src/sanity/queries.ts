@@ -14,6 +14,7 @@ export const imageFields = /* groq */ `
     _id,
     metadata {
       lqip,
+      isOpaque,
       dimensions { width, height }
     }
   },

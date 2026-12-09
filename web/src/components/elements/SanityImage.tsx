@@ -8,6 +8,7 @@ export type SanityImageData = {
     _id: string
     metadata: {
       lqip: string | null
+      isOpaque: boolean | null
       dimensions: { width: number | null; height: number | null } | null
     } | null
   } | null
@@ -49,14 +50,17 @@ export function SanityImage({
   if (!image.asset) return null
 
   const { width, height, position } = geometry(image)
-  const lqip = image.asset.metadata?.lqip
+  // A blurred preview shows through the clear parts of a transparent image
+  // until it loads, so only opaque images get one.
+  const { lqip, isOpaque } = image.asset.metadata ?? {}
+  const blur = lqip && isOpaque
 
   return (
     <Image
       src={urlFor(image).url()}
       alt={alt ?? image.alt ?? ""}
       {...(fill ? { fill } : { width, height })}
-      placeholder={lqip ? (lqip as `data:image/${string}`) : "empty"}
+      placeholder={blur ? (lqip as `data:image/${string}`) : "empty"}
       style={fill && position ? { objectPosition: position, ...style } : style}
       {...props}
     />
