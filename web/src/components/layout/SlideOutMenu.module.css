@@ -29,7 +29,7 @@
     justify-content: flex-start;
   }
 
-  & ul a {
+  & ul a:not([data-button]) {
     color: var(--white);
     font-size: 25px;
     display: block;
