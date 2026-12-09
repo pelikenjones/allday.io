@@ -73,7 +73,8 @@ export function HeroBasic({
     return (
       <Wrapper hasGrid noSpaceBottom theme={theme}>
         <Container className={styles.container}>{copy}</Container>
-        {heroImage(styles.fullSpanImage)}
+        {/* Its height is fixed, so its width must not follow the ratio */}
+        {heroImage(styles.fullSpanImage, "auto")}
       </Wrapper>
     )
   }
