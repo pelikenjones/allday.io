@@ -68,7 +68,9 @@ export function TextBlockWithImage({
   }
 
   if (imagePosition === "left" || imagePosition === "right") {
-    const picture = media("(min-width: 48em) 50vw, 100vw")
+    // Under 62em the half-width column is tall, so the covering image is
+    // shown wider than the column
+    const picture = media("(min-width: 62em) 50vw, 100vw")
     return (
       <Wrapper
         hasGrid

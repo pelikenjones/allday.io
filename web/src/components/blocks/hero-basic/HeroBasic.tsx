@@ -46,12 +46,14 @@ export function HeroBasic({
         className={cn(styles.image, className)}
         style={{ aspectRatio: aspectRatio ?? `${width ?? 1} / ${height ?? 1}` }}
       >
+        {/* Under 62em the half-width column is tall, so the covering image
+            is shown wider than the column */}
         <SanityImage
           image={image}
           fill
           sizes={
             imagePosition === "left" || imagePosition === "right"
-              ? "(min-width: 48em) 50vw, 100vw"
+              ? "(min-width: 62em) 50vw, 100vw"
               : "100vw"
           }
           loading="eager"
