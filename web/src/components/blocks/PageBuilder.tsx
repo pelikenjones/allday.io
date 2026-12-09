@@ -1,6 +1,5 @@
 import { Banner1 } from "./banner1/Banner1"
 import { Banner2 } from "./banner2/Banner2"
-import { BlockPlaceholder } from "./BlockPlaceholder"
 import { ButtonsBlock } from "./buttons-block/ButtonsBlock"
 import { CaseStudiesBlock } from "./case-studies-block/CaseStudiesBlock"
 import { FormContact } from "./form-contact/FormContact"
@@ -30,8 +29,6 @@ export function PageBuilder({ blocks, skip = [] }: PageBuilderProps) {
 
 function PageBlock({ block }: { block: Block }) {
   switch (block._type) {
-    // Each built block gets a case here that spreads the block into its
-    // component, which takes BlockProps<"thatType">.
     case "heroHome":
       return <HeroHome {...block} />
     case "heroBasic":
@@ -63,6 +60,6 @@ function PageBlock({ block }: { block: Block }) {
     case "formContact":
       return <FormContact {...block} />
     default:
-      return <BlockPlaceholder block={block} />
+      return null
   }
 }
