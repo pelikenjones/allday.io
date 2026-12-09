@@ -1,0 +1,8 @@
+.layout {
+  overflow: hidden;
+}
+
+/* Keeps the footer at the bottom of short pages: header 124px, footer CTA 400px */
+.body {
+  min-height: calc(100vh - (124px + 400px));
+}

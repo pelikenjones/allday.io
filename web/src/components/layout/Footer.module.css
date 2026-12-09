@@ -1,0 +1,100 @@
+.wrapper {
+  background-color: var(--white);
+  border-top: 1px solid var(--grid-line);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--font-size-small);
+  flex-direction: column;
+  text-align: center;
+
+  @media (min-width: 48em) {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  & p a {
+    font-weight: bold;
+    text-decoration: underline;
+
+    &:hover {
+      text-decoration-style: dashed;
+    }
+
+    /* Credit links take the brand colour of whoever they point to */
+    &[href*="netlify"] {
+      color: var(--netlify);
+    }
+
+    &[href*="sanity"] {
+      color: var(--sanity);
+    }
+  }
+
+  & p a.privacy {
+    color: var(--text);
+    font-weight: normal;
+  }
+}
+
+.logo {
+  margin-top: 20px;
+
+  @media (min-width: 48em) {
+    margin-top: 0;
+    margin-left: 30px;
+  }
+}
+
+.cta {
+  background-color: var(--black);
+  color: var(--white);
+  height: 400px;
+  overflow: hidden;
+  transition: var(--transition);
+
+  /* Stays at the bottom of the viewport, so the page scrolls off it */
+  & > div {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    height: 400px;
+    display: flex;
+    align-items: center;
+  }
+
+  & a,
+  & h3 {
+    transition: var(--transition);
+  }
+
+  &:hover {
+    background-color: var(--seal);
+
+    & h3 {
+      transform: scale(1.05);
+    }
+  }
+
+  & a:hover h3 {
+    transform: scale(1.1);
+  }
+}
+
+.ctaHeading {
+  margin-bottom: 0;
+
+  & a > * {
+    cursor: pointer;
+    text-decoration: underline;
+
+    &:hover {
+      color: var(--white);
+      transform: scale(1.1);
+    }
+  }
+}

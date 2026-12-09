@@ -4,6 +4,7 @@ import "@/styles/tokens.css"
 import "@/styles/global.css"
 import type { Metadata } from "next"
 import { Poppins } from "next/font/google"
+import { SiteLayout } from "@/components/layout/SiteLayout"
 import { SanityLive } from "@/sanity/live"
 
 // No 300: the old site's font URL never loaded Poppins Light, so its light
@@ -27,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={poppins.variable}>
       <body>
-        {children}
+        <SiteLayout>{children}</SiteLayout>
         <SanityLive />
       </body>
     </html>
