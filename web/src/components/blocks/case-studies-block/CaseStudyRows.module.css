@@ -1,0 +1,110 @@
+.rows {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  @media (min-width: 75em) {
+    grid-template-columns: 1fr 1fr;
+    grid-gap: var(--space-base);
+  }
+}
+
+/* Each row paints its colour in from the right on hover, leaving a 20px bar
+   at the left edge when idle. */
+section.row {
+  position: relative;
+  background-color: transparent;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: auto;
+    left: 0;
+    height: 100%;
+    width: 20px;
+    background-color: var(--card);
+    transition: all 0.1s 0.5s ease;
+  }
+
+  &::before {
+    content: "";
+    background-color: var(--card);
+    width: 0;
+    top: 0;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    left: auto;
+    transition: all 0.5s 0s ease;
+  }
+
+  & * {
+    transition: var(--transition);
+  }
+
+  &:hover {
+    &::after {
+      width: 0;
+      transition: all 0.5s 0s ease;
+    }
+
+    &::before {
+      width: 100%;
+      left: 0;
+    }
+
+    & span,
+    & p {
+      color: color-mix(in srgb, var(--card-text) 80%, transparent);
+    }
+
+    & h1,
+    & h2,
+    & h3 {
+      color: var(--card-text);
+    }
+
+    & .button {
+      border-color: var(--card-text);
+      background-color: var(--card-text);
+      color: var(--card);
+    }
+  }
+
+  & ::selection {
+    background-color: var(--card);
+    color: var(--card-text);
+  }
+}
+
+.block {
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.row .container {
+  padding-left: calc(var(--space-base) + 20px);
+  padding-right: calc(var(--space-base) + 20px);
+}
+
+.row .button {
+  background-color: transparent;
+  border: solid 2px var(--black);
+  color: var(--black);
+  z-index: 3;
+  position: relative;
+
+  &:hover {
+    background-color: transparent !important;
+    border-color: var(--card-text) !important;
+    color: var(--card-text) !important;
+  }
+}

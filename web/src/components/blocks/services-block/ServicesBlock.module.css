@@ -1,0 +1,16 @@
+.services {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-gap: 10px;
+  padding-left: var(--space-base);
+  padding-right: var(--space-base);
+
+  @media (min-width: 48em) {
+    grid-gap: var(--space-base);
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (min-width: 75em) {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+}

@@ -1,0 +1,98 @@
+.logos {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  grid-gap: calc(var(--section-s) / 2);
+  margin-bottom: var(--section-s);
+
+  @media (min-width: 48em) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (min-width: 62em) {
+    grid-template-columns: repeat(var(--columns, 2), 1fr);
+    grid-gap: calc(var(--section-m) / 2);
+    margin-bottom: var(--section-m);
+  }
+
+  @media (min-width: 75em) {
+    grid-gap: calc(var(--section-l) / 2);
+    margin-bottom: var(--section-l);
+  }
+
+  & li {
+    width: 100%;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    & a {
+      width: 60%;
+    }
+  }
+}
+
+.svg,
+.raster {
+  width: 100%;
+  height: auto;
+  max-height: 120px;
+  object-fit: contain;
+  transition: all 0.2s 0s ease;
+
+  a:hover > & {
+    transform: scale(1.1);
+  }
+}
+
+/* Raster logos sat in a block-level wrapper, SVGs were bare inline images */
+.raster {
+  display: block;
+}
+
+.blackAndWhiteOnDark {
+  & .svg {
+    filter: grayscale(100%) invert(100%) brightness(2) contrast(2);
+  }
+
+  & .raster {
+    filter: grayscale(100%) invert(100%) brightness(10);
+  }
+
+  & .svg:hover,
+  & .raster:hover {
+    filter: unset;
+  }
+}
+
+.blackAndWhite {
+  & .svg {
+    filter: grayscale(100%) contrast(2) brightness(1);
+  }
+
+  & .raster {
+    filter: grayscale(100%) brightness(0);
+  }
+
+  & .svg:hover,
+  & .raster:hover {
+    filter: unset;
+  }
+}
+
+.logoGrid .buttonBlock {
+  margin-top: 0;
+  margin-bottom: var(--section-s);
+
+  @media (min-width: 48em) {
+    margin-bottom: var(--section-m);
+  }
+
+  @media (min-width: 62em) {
+    margin-bottom: var(--section-l);
+  }
+}

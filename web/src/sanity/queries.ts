@@ -96,7 +96,7 @@ const blockFields = /* groq */ `
   _type == "logoGrid" => {
     logos[]{
       ...,
-      image{ ${imageFields} }
+      image{ ${imageFields}, "isSvg": asset->mimeType == "image/svg+xml" }
     },
     button{ ${buttonFields} }
   },
