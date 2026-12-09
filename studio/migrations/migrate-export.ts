@@ -4,7 +4,11 @@
 // rather than a migration against a live dataset. Running it on its own
 // output changes nothing.
 //
-//   node migrations/migrate-export.ts <export>/data.ndjson <out>/data.ndjson
+//   node migrations/migrate-export.ts <export>/data.ndjson <out>/data.ndjson [<older export>/data.ndjson]
+//
+// The February 2026 rewrite of the production dataset removed the hero that
+// opened every page and case study. Pass an export from before it as the third
+// argument to put those heroes back.
 
 import {
   cpSync,
@@ -34,21 +38,35 @@ const objectTypes: Record<string, string> = {
 const SETTINGS_ID = "siteSettings"
 const HOME_SLUG = "home"
 
-const [input, output] = process.argv.slice(2)
+const [input, output, heroSource] = process.argv.slice(2)
 if (!input || !output) {
   console.error(
-    "Usage: node migrations/migrate-export.ts <in.ndjson> <out.ndjson>"
+    "Usage: node migrations/migrate-export.ts <in.ndjson> <out.ndjson> [<older.ndjson>]"
   )
   process.exit(1)
 }
 
-const docs: Doc[] = readFileSync(input, "utf8")
-  .split("\n")
-  .filter(Boolean)
-  .map((line) => JSON.parse(line))
+function read(file: string): Doc[] {
+  return readFileSync(file, "utf8")
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => JSON.parse(line))
+}
+
+const docs = read(input)
+
+// The hero each document opened with before the rewrite, by document id. Back
+// then `blocks` was an object wrapping the array.
+const heroes = new Map<string, Node>()
+for (const doc of heroSource ? read(heroSource) : []) {
+  const lists = Object.values((doc.blocks as Node | undefined) ?? {})
+  const first = (lists.find(Array.isArray) as Node[] | undefined)?.[0]
+  if (first?._type === "heroBasic") heroes.set(doc._id, first)
+}
 
 const dropped = new Map<string, number>()
 let strengthened = 0
+let restored = 0
 
 function count(what: string) {
   dropped.set(what, (dropped.get(what) ?? 0) + 1)
@@ -110,6 +128,16 @@ function liftPageInfo({ pageInfo, ...doc }: Doc): Doc {
   }
 }
 
+function restoreHero(doc: Doc): Doc {
+  const hero = heroes.get(doc._id)
+  const blocks = doc.blocks
+  if (!hero || !Array.isArray(blocks) || blocks[0]?._type === "heroBasic") {
+    return doc
+  }
+  restored++
+  return { ...doc, blocks: [hero, ...blocks] }
+}
+
 function migrateSettings(doc: Doc): Doc {
   const seo = doc.globalSeo as Node | undefined
   return {
@@ -167,6 +195,7 @@ function migrate(doc: Doc): Doc | undefined {
     _type: documentTypes[doc._type] ?? doc._type,
   }
   if (next.pageInfo) next = liftPageInfo(next)
+  next = restoreHero(next)
   if (next._type === "siteSettings") next = migrateSettings(next)
   return walk(next) as Doc
 }
@@ -190,12 +219,25 @@ writeFileSync(
 
 // Image fields point at files relative to the ndjson (image@file://./images/…),
 // so the export's asset files travel with it.
-const [from, to] = [input, output].map((file) => resolve(dirname(file)))
-if (from !== to) {
-  for (const entry of ["images", "files", "assets.json"]) {
+const to = resolve(dirname(output))
+for (const file of [heroSource, input]) {
+  const from = file && resolve(dirname(file))
+  if (!from || from === to) continue
+  for (const entry of ["images", "files"]) {
     const source = join(from, entry)
     if (existsSync(source)) cpSync(source, join(to, entry), { recursive: true })
   }
+}
+// assets.json holds each asset's own metadata, keyed by file, so the two merge.
+const assets = [heroSource, input]
+  .map((file) => file && join(dirname(file), "assets.json"))
+  .filter((file) => file && existsSync(file))
+  .map((file) => JSON.parse(readFileSync(file as string, "utf8")))
+if (assets.length) {
+  writeFileSync(
+    join(to, "assets.json"),
+    JSON.stringify(Object.assign({}, ...assets))
+  )
 }
 
 function countTypes(list: Doc[]) {
@@ -209,6 +251,7 @@ console.log(`In:  ${docs.length} documents (${countTypes(docs)})`)
 console.log(`Out: ${migrated.length} documents (${countTypes(migrated)})`)
 console.log(`Home page: ${homeId ?? "unchanged"}`)
 console.log(`Weak references made strong: ${strengthened}`)
+if (heroSource) console.log(`Heroes restored: ${restored}`)
 console.log(dropped.size ? "Dropped:" : "Dropped: nothing")
 for (const [what, n] of dropped) console.log(`  ${what}: ${n}`)
 if (dangling.length) {
