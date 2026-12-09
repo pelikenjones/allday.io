@@ -123,6 +123,11 @@ i {
   display: none !important;
 }
 
+/* The video popup's close button */
+.vid-close-icon {
+  fill: var(--white);
+}
+
 .block-content {
   & ul,
   & ol {
