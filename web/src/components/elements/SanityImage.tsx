@@ -8,7 +8,7 @@ export type SanityImageData = {
     _id: string
     metadata: {
       lqip: string | null
-      dimensions: { width?: number; height?: number } | null
+      dimensions: { width: number | null; height: number | null } | null
     } | null
   } | null
   crop?: SanityImageCrop | null
@@ -24,7 +24,8 @@ type SanityImageProps = Omit<ImageProps, "src" | "alt" | "width" | "height"> & {
 // Size of the image once the editor's crop is applied, and where the hotspot
 // lands inside it.
 function geometry({ asset, crop, hotspot }: SanityImageData) {
-  const { width = 0, height = 0 } = asset?.metadata?.dimensions ?? {}
+  const width = asset?.metadata?.dimensions?.width ?? 0
+  const height = asset?.metadata?.dimensions?.height ?? 0
   const { top = 0, bottom = 0, left = 0, right = 0 } = crop ?? {}
   const spanX = 1 - left - right
   const spanY = 1 - top - bottom

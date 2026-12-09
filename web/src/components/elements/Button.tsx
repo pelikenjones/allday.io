@@ -4,17 +4,12 @@ import { cn } from "@/lib/cn"
 import styles from "./Button.module.css"
 
 export type ButtonColor =
-  | "black"
-  | "white"
-  | "seal"
-  | "watermelly"
-  | "pulp"
-  | "aloe"
+  "black" | "white" | "seal" | "watermelly" | "pulp" | "aloe"
 
 // The shape of a `button` from the page query, with `link` resolved to a path.
 export type ButtonData = {
   text?: string | null
-  link?: { href: string } | null
+  link?: { href: string | null } | null
   url?: string | null
   openNew?: boolean | null
   color?: ButtonColor | null
@@ -59,7 +54,12 @@ export function Button({
 
   if (link?.href && !openNew) {
     return (
-      <Link data-button href={link.href} className={classNames} onClick={onClick}>
+      <Link
+        data-button
+        href={link.href}
+        className={classNames}
+        onClick={onClick}
+      >
         {content}
       </Link>
     )
