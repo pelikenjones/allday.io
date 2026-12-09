@@ -12,3 +12,6 @@ next-env.d.ts
 .DS_Store
 *.log
 .eslintcache
+
+# Written by next dev
+web/AGENTS.md
