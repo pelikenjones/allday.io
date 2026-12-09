@@ -54,6 +54,11 @@
   justify-content: flex-end;
   font-size: 13px;
   color: rgb(2 22 30 / 0.7);
+
+  /* react-images' own small-screen padding, which the old override kept */
+  @media (max-width: 769px) {
+    padding: 20px 15px 15px;
+  }
 }
 
 .headerButton {
