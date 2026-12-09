@@ -86,7 +86,7 @@ section.sides {
     @media (min-width: 48em) {
       min-height: 100%;
       width: 50vw;
-      background: var(--black);
+      background: black;
     }
   }
 }
