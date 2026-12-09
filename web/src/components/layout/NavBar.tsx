@@ -17,6 +17,8 @@ import styles from "./NavBar.module.css"
 type Settings = NonNullable<SettingsQueryResult>
 export type NavLink = NonNullable<Settings["navLinks"]>[number]
 
+const menuId = "slide-out-menu"
+
 type NavBarProps = {
   links: NavLink[]
   social: Settings["socialMediaHandle"]
@@ -27,13 +29,41 @@ export function NavBar({ links, social }: NavBarProps) {
   const headroomRef = useRef<HTMLDivElement>(null)
   const headroom = useHeadroom(headroomRef)
 
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+
+  // While the menu covers the page: Escape closes it, the page behind stays
+  // put, and Tab cycles through the menu and its close button.
   useEffect(() => {
     if (!isOpen) return
+
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false)
+      if (event.key === "Escape") {
+        setOpen(false)
+        menuButtonRef.current?.focus()
+      }
+      if (event.key !== "Tab") return
+
+      const menu = document.getElementById(menuId)
+      const stops = [
+        ...(menu?.querySelectorAll<HTMLElement>("a, button") ?? []),
+        menuButtonRef.current,
+      ].filter((stop) => stop !== null)
+      const first = stops[0]
+      const last = stops[stops.length - 1]
+      const current = stops.indexOf(document.activeElement as HTMLElement)
+
+      if (event.shiftKey ? current <= 0 : current === stops.length - 1) {
+        event.preventDefault()
+        ;(event.shiftKey ? last : first)?.focus()
+      }
     }
+
     document.addEventListener("keydown", onKeyDown)
-    return () => document.removeEventListener("keydown", onKeyDown)
+    document.documentElement.style.overflow = "hidden"
+    return () => {
+      document.removeEventListener("keydown", onKeyDown)
+      document.documentElement.style.overflow = ""
+    }
   }, [isOpen])
 
   return (
@@ -126,7 +156,7 @@ export function NavBar({ links, social }: NavBarProps) {
             </nav>
           </header>
           <SlideOutMenu
-            id="slide-out-menu"
+            id={menuId}
             links={links}
             isOpen={isOpen}
             onNavigate={() => setOpen(false)}
@@ -135,7 +165,8 @@ export function NavBar({ links, social }: NavBarProps) {
             type="button"
             className={cn(styles.menuButton, isOpen && styles.open)}
             aria-expanded={isOpen}
-            aria-controls="slide-out-menu"
+            ref={menuButtonRef}
+            aria-controls={menuId}
             onClick={() => setOpen(!isOpen)}
           >
             {isOpen ? "Close" : "Menu"}
