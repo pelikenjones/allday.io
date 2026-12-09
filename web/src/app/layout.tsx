@@ -20,6 +20,9 @@ const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-poppins",
+  // Characters Poppins lacks, like →, fell back to plain sans-serif on the
+  // old site, not to a resized Arial
+  adjustFontFallback: false,
 })
 
 // From the old web manifest
