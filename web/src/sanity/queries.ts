@@ -120,6 +120,14 @@ const pageFields = /* groq */ `
   _type,
   title,
   "slug": slug.current,
+  seo{
+    title,
+    description,
+    keywords,
+    index,
+    follow,
+    image{ ${imageFields} }
+  },
   _type == "caseStudy" => {
     "color": color.hex
   },
@@ -137,6 +145,18 @@ export const settingsQuery = defineQuery(`
       ${href}
     },
     socialMediaHandle
+  }
+`)
+
+export const globalSeoQuery = defineQuery(`
+  *[_id == "siteSettings"][0]{
+    "twitter": socialMediaHandle.twitter,
+    globalSeo{
+      title,
+      description,
+      lang,
+      image{ ${imageFields} }
+    }
   }
 `)
 
@@ -158,6 +178,13 @@ export const pathsQuery = defineQuery(`
     && defined(slug.current)
     && _id != *[_id == "siteSettings"][0].homePage._ref
   ].slug.current
+`)
+
+export const sitemapQuery = defineQuery(`
+  *[_type in ["page", "service", "caseStudy"] && defined(slug.current)]{
+    ${href},
+    _updatedAt
+  }
 `)
 
 export const projectPaginationQuery = defineQuery(`

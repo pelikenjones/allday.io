@@ -2,10 +2,16 @@
 import "@/styles/normalize.css"
 import "@/styles/tokens.css"
 import "@/styles/global.css"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Poppins } from "next/font/google"
+import { draftMode } from "next/headers"
+import { VisualEditing } from "next-sanity/visual-editing"
+import { DisableDraftMode } from "@/components/layout/DisableDraftMode"
 import { SiteLayout } from "@/components/layout/SiteLayout"
-import { SanityLive } from "@/sanity/live"
+import { siteUrl } from "@/lib/site"
+import { SanityLive, sanityFetch } from "@/sanity/live"
+import { globalSeoQuery } from "@/sanity/queries"
+import { buildMetadata } from "@/sanity/seo"
 
 // No 300: the old site's font URL never loaded Poppins Light, so its light
 // text has always rendered at 400. Kept that way to match.
@@ -16,20 +22,41 @@ const poppins = Poppins({
   variable: "--font-poppins",
 })
 
-export const metadata: Metadata = {
-  title: "AllDay",
+// From the old web manifest
+export const viewport: Viewport = {
+  themeColor: "#02161E",
 }
 
-export default function RootLayout({
+export async function generateMetadata(): Promise<Metadata> {
+  const { data: settings } = await sanityFetch({
+    query: globalSeoQuery,
+    stega: false,
+  })
+  return { metadataBase: new URL(siteUrl), ...buildMetadata({ settings }) }
+}
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const { data: settings } = await sanityFetch({
+    query: globalSeoQuery,
+    stega: false,
+  })
+  const { isEnabled: isDraftMode } = await draftMode()
+
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang={settings?.globalSeo?.lang ?? "en"} className={poppins.variable}>
       <body>
         <SiteLayout>{children}</SiteLayout>
         <SanityLive />
+        {isDraftMode && (
+          <>
+            <VisualEditing />
+            <DisableDraftMode />
+          </>
+        )}
       </body>
     </html>
   )
