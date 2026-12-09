@@ -16,7 +16,12 @@ type SlideOutMenuProps = {
   onNavigate: () => void
 }
 
-export function SlideOutMenu({ id, links, isOpen, onNavigate }: SlideOutMenuProps) {
+export function SlideOutMenu({
+  id,
+  links,
+  isOpen,
+  onNavigate,
+}: SlideOutMenuProps) {
   const pathname = usePathname()
 
   return (

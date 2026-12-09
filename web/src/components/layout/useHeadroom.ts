@@ -35,8 +35,7 @@ export function useHeadroom(ref: RefObject<HTMLElement | null>) {
       const distance = Math.abs(y - lastY)
       // Ignore overscroll bounce at either end of the page
       const outOfBounds =
-        y < 0 ||
-        y + window.innerHeight > document.documentElement.scrollHeight
+        y < 0 || y + window.innerHeight > document.documentElement.scrollHeight
 
       if (outOfBounds) {
         // nothing

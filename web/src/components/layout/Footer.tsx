@@ -17,8 +17,7 @@ export function Footer() {
         <Container as="footer" className={styles.footer}>
           <div>
             <p>
-              © 2015–{builtAt.getUTCFullYear()} AllDayIO. All rights
-              reserved.{" "}
+              © 2015–{builtAt.getUTCFullYear()} AllDayIO. All rights reserved.{" "}
               <Link href={privacyPath} className={styles.privacy}>
                 Privacy Policy
               </Link>

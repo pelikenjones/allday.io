@@ -14,7 +14,11 @@ type CaseStudyViewProps = {
 }
 
 // Case studies take their theme from the brand colour, and never rendered steps.
-export async function CaseStudyView({ slug, color, blocks }: CaseStudyViewProps) {
+export async function CaseStudyView({
+  slug,
+  color,
+  blocks,
+}: CaseStudyViewProps) {
   const { data: pagination } = await sanityFetch({
     query: projectPaginationQuery,
     params: projectNeighbours(slug),
