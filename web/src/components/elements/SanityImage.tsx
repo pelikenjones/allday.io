@@ -51,9 +51,10 @@ export function SanityImage({
 
   const { width, height, position } = geometry(image)
   // A blurred preview shows through the clear parts of a transparent image
-  // until it loads, so only opaque images get one.
+  // until it loads, so only opaque images get one. Eager images sit at the
+  // top of the page and arrive too fast for it to be more than a flicker.
   const { lqip, isOpaque } = image.asset.metadata ?? {}
-  const blur = lqip && isOpaque
+  const blur = lqip && isOpaque && props.loading !== "eager"
 
   return (
     <Image
