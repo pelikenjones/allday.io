@@ -19,17 +19,22 @@ function luminance(hex: string) {
   return Number((0.2126 * r + 0.7152 * g + 0.0722 * b).toFixed(3))
 }
 
-export function contrast(a: string, b: string) {
+function contrast(a: string, b: string) {
   const [lighter, darker] = [luminance(a), luminance(b)].sort((x, y) => y - x)
   return Number(((lighter + 0.05) / (darker + 0.05)).toFixed(2))
 }
 
+// Whether white text is legible on the colour; otherwise black is used.
+export function takesWhiteText(color: string) {
+  return contrast(color, white) > 2
+}
+
 // Custom properties for a case study's brand theme, see [data-brand] in tokens.css.
 export function brandTheme(brand: string) {
-  const readsOnWhite = contrast(brand, white) > 2
+  const light = takesWhiteText(brand)
   return {
     "--brand": brand,
-    "--brand-text": readsOnWhite ? "var(--white)" : "var(--black)",
-    "--brand-link": readsOnWhite ? brand : "var(--black)",
+    "--brand-text": light ? "var(--white)" : "var(--black)",
+    "--brand-link": light ? brand : "var(--black)",
   }
 }
