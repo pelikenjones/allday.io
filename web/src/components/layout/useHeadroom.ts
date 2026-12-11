@@ -13,8 +13,8 @@ export function useHeadroom(ref: RefObject<HTMLElement | null>) {
   const [height, setHeight] = useState<number>()
 
   useEffect(() => {
+    if (!ref.current) return
     const element = ref.current
-    if (!element) return
 
     let current: HeadroomState = "unfixed"
     let lastY = window.scrollY
@@ -33,13 +33,14 @@ export function useHeadroom(ref: RefObject<HTMLElement | null>) {
       const y = window.scrollY
       const down = y >= lastY
       const distance = Math.abs(y - lastY)
+      lastY = y
       // Ignore overscroll bounce at either end of the page
       const outOfBounds =
         y < 0 || y + window.innerHeight > document.documentElement.scrollHeight
 
-      if (outOfBounds) {
-        // nothing
-      } else if (y <= 0) {
+      if (outOfBounds) return
+
+      if (y <= 0) {
         if (current !== "unfixed") move("unfixed", false)
       } else if (current === "unfixed") {
         if (down && y > headerHeight) move("unpinned", false)
@@ -50,7 +51,6 @@ export function useHeadroom(ref: RefObject<HTMLElement | null>) {
       } else if (!down && (distance > upTolerance || y <= headerHeight)) {
         move("pinned", true)
       }
-      lastY = y
     }
 
     function onScroll() {
@@ -60,7 +60,7 @@ export function useHeadroom(ref: RefObject<HTMLElement | null>) {
     }
 
     function onResize() {
-      headerHeight = element!.offsetHeight
+      headerHeight = element.offsetHeight
       setHeight(headerHeight)
     }
 

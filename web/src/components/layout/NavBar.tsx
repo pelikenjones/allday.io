@@ -26,10 +26,9 @@ type NavBarProps = {
 
 export function NavBar({ links, social }: NavBarProps) {
   const [isOpen, setOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
   const headroomRef = useRef<HTMLDivElement>(null)
   const headroom = useHeadroom(headroomRef)
-
-  const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   // While the menu covers the page: Escape closes it, the page behind stays
   // put, and Tab cycles through the menu and its close button.
@@ -163,9 +162,9 @@ export function NavBar({ links, social }: NavBarProps) {
           />
           <button
             type="button"
+            ref={menuButtonRef}
             className={cn(styles.menuButton, isOpen && styles.open)}
             aria-expanded={isOpen}
-            ref={menuButtonRef}
             aria-controls={menuId}
             onClick={() => setOpen(!isOpen)}
           >
