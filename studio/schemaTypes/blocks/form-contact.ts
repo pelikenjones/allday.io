@@ -16,7 +16,9 @@ export const formContact = defineType({
       name: "redirectLocation",
       title: "Redirect after sending",
       type: "slug",
-      description: "Path to send people to after they submit the form.",
+      deprecated: {
+        reason: "Not used. The form shows a message in place instead.",
+      },
     }),
     defineField({
       name: "sidebarText",

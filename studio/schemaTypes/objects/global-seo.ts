@@ -15,8 +15,7 @@ export const globalSeo = defineType({
     defineField({
       name: "titleBase",
       type: "string",
-      description:
-        "Second part of the meta title, as in: Page title | Title base",
+      deprecated: { reason: "The site has never used this." },
     }),
     defineField({
       name: "description",
@@ -29,7 +28,9 @@ export const globalSeo = defineType({
       type: "array",
       of: [defineArrayMember({ type: "string" })],
       options: { layout: "tags" },
-      description: "Used when a page has no keywords.",
+      deprecated: {
+        reason: "Not used. Only a page's own keywords are output.",
+      },
     }),
     defineField({
       name: "lang",
@@ -46,7 +47,9 @@ export const globalSeo = defineType({
       name: "baseUrl",
       title: "Base URL",
       type: "url",
-      validation: (rule) => rule.required().uri({ scheme: ["https"] }),
+      deprecated: {
+        reason: "Not used. The site's address is set where it is deployed.",
+      },
     }),
     defineField({
       name: "image",
