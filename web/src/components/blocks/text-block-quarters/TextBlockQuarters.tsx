@@ -13,7 +13,7 @@ export function TextBlockQuarters({
   return (
     <Wrapper hasGrid theme={isDark ? "dark-base" : "base"}>
       <Container className={styles.container}>
-        <H3 as="h2">{heading || ""}</H3>
+        <H3 as="h2">{heading}</H3>
         {text && (
           <div className={styles.text}>
             <RichText value={text} />

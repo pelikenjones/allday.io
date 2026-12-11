@@ -1,8 +1,8 @@
+import type { CSSProperties } from "react"
 import { Button } from "@/components/elements/Button"
 import { Container } from "@/components/elements/Container"
 import { HeadingBlock } from "@/components/elements/HeadingBlock"
 import { Wrapper } from "@/components/elements/Wrapper"
-import type { CSSProperties } from "react"
 import type { BlockProps } from "../types"
 import styles from "./ButtonsBlock.module.css"
 

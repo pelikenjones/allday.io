@@ -8,20 +8,46 @@ import { BlockImage } from "./BlockImage"
 import { VideoHolder } from "./VideoHolder"
 import styles from "./TextBlockWithImage.module.css"
 
+type Props = BlockProps<"textBlockWithImage">
+
+// The image, under a play button when the block has a video.
+function Media({
+  image,
+  video,
+  sizes,
+  ratio,
+}: {
+  image: NonNullable<Props["image"]>
+  video: Props["video"]
+  sizes: string
+  ratio?: number
+}) {
+  const picture = (
+    <BlockImage
+      image={image}
+      ratio={video?.url ? undefined : ratio}
+      sizes={sizes}
+      className={styles.image}
+    />
+  )
+  return video?.url ? (
+    <VideoHolder url={video.url} className={styles.holder}>
+      {picture}
+    </VideoHolder>
+  ) : (
+    picture
+  )
+}
+
 export function TextBlockWithImage({
   text,
   image,
   video,
   imagePosition: rawImagePosition,
   isDark,
-}: BlockProps<"textBlockWithImage">) {
+}: Props) {
   const imagePosition = stegaClean(rawImagePosition)
   const theme = isDark ? "dark-base" : "base"
-  const body = text && (
-    <div className={styles.text}>
-      <RichText value={text} />
-    </div>
-  )
 
   // A video needs an image to sit on
   if (!image?.asset) {
@@ -38,31 +64,17 @@ export function TextBlockWithImage({
     )
   }
 
-  const cover = image
-
-  function media(sizes: string, ratio?: number) {
-    const picture = (
-      <BlockImage
-        image={cover}
-        ratio={video?.url ? undefined : ratio}
-        sizes={sizes}
-        className={styles.image}
-      />
-    )
-    return video?.url ? (
-      <VideoHolder url={video.url} className={styles.holder}>
-        {picture}
-      </VideoHolder>
-    ) : (
-      picture
-    )
-  }
+  const body = text && (
+    <div className={styles.text}>
+      <RichText value={text} />
+    </div>
+  )
 
   if (imagePosition === "fullSpan") {
     return (
       <Wrapper hasGrid theme={theme} className={styles.fullSpan}>
         <Container className={styles.container}>{body}</Container>
-        {media("100vw")}
+        <Media image={image} video={video} sizes="100vw" />
       </Wrapper>
     )
   }
@@ -70,7 +82,13 @@ export function TextBlockWithImage({
   if (imagePosition === "left" || imagePosition === "right") {
     // Under 62em the half-width column is tall, so the covering image is
     // shown wider than the column
-    const picture = media("(min-width: 62em) 50vw, 100vw")
+    const picture = (
+      <Media
+        image={image}
+        video={video}
+        sizes="(min-width: 62em) 50vw, 100vw"
+      />
+    )
     return (
       <Wrapper
         hasGrid
@@ -90,7 +108,12 @@ export function TextBlockWithImage({
     <Wrapper hasGrid theme={theme}>
       <Container className={cn(styles.container, styles.centered)}>
         <div className={styles.centeredText}>{body}</div>
-        {media("(min-width: 75em) 1200px, 100vw", 56.25)}
+        <Media
+          image={image}
+          video={video}
+          sizes="(min-width: 75em) 1200px, 100vw"
+          ratio={56.25}
+        />
       </Container>
     </Wrapper>
   )
