@@ -5,7 +5,8 @@ import "@/styles/global.css"
 import type { Metadata, Viewport } from "next"
 import { Poppins } from "next/font/google"
 import { draftMode } from "next/headers"
-import { DraftMode } from "@/components/layout/DraftModeLazy"
+import { VisualEditing } from "next-sanity/visual-editing"
+import { DisableDraftMode } from "@/components/layout/DisableDraftModeLazy"
 import { SiteLayout } from "@/components/layout/SiteLayout"
 import { siteUrl } from "@/lib/site"
 import { SanityLive, sanityFetch } from "@/sanity/live"
@@ -53,7 +54,12 @@ export default async function RootLayout({
       <body>
         <SiteLayout>{children}</SiteLayout>
         <SanityLive />
-        {isDraftMode && <DraftMode />}
+        {isDraftMode && (
+          <>
+            <VisualEditing trailingSlash />
+            <DisableDraftMode />
+          </>
+        )}
       </body>
     </html>
   )

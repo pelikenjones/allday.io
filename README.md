@@ -33,14 +33,14 @@ Other scripts:
 
 Everything has a default, so the site runs without any of these. To change one, copy `web/.env.example` to `web/.env.local` or `studio/.env.example` to `studio/.env`.
 
-| Variable                        | Used by | Default                 | What it does                                                  |
-| ------------------------------- | ------- | ----------------------- | ------------------------------------------------------------- |
-| `NEXT_PUBLIC_SANITY_DATASET`    | web     | `next`                  | Dataset the site reads                                        |
-| `NEXT_PUBLIC_SITE_URL`          | web     | `https://allday.io`     | Address used in canonical links, the sitemap and share images |
-| `NEXT_PUBLIC_SANITY_STUDIO_URL` | web     | `http://localhost:3333` | Where edit links point in draft mode                          |
-| `SANITY_API_READ_TOKEN`         | web     | none                    | Viewer token for draft mode. Server side only                 |
-| `SANITY_STUDIO_DATASET`         | studio  | `next`                  | Dataset the studio edits                                      |
-| `SANITY_STUDIO_PREVIEW_URL`     | studio  | `http://localhost:3000` | Site the Presentation tool loads                              |
+| Variable                        | Used by | Default                 | What it does                                                                  |
+| ------------------------------- | ------- | ----------------------- | ----------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SANITY_DATASET`    | web     | `next`                  | Dataset the site reads                                                        |
+| `NEXT_PUBLIC_SITE_URL`          | web     | `https://allday.io`     | Address used in canonical links, the sitemap and share images                 |
+| `NEXT_PUBLIC_SANITY_STUDIO_URL` | web     | `http://localhost:3333` | Where edit links point in draft mode                                          |
+| `SANITY_API_READ_TOKEN`         | web     | none                    | Viewer token for draft mode. Only reaches the browser in a draft mode session |
+| `SANITY_STUDIO_DATASET`         | studio  | `next`                  | Dataset the studio edits                                                      |
+| `SANITY_STUDIO_PREVIEW_URL`     | studio  | `http://localhost:3000` | Site the Presentation tool loads                                              |
 
 The Sanity project is `rgyn2yg6`. The datasets are public-read.
 
