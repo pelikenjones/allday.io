@@ -14,7 +14,7 @@ Pages are built from blocks. A page, service or case study in Sanity holds a lis
 
 ## Running it
 
-Needs Node 22 (`nvm use`) and pnpm.
+Needs Node 24 (`nvm use`) and pnpm.
 
 ```sh
 pnpm install

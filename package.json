@@ -3,7 +3,7 @@
   "private": true,
   "packageManager": "pnpm@10.34.6",
   "engines": {
-    "node": ">=22.21"
+    "node": ">=24"
   },
   "scripts": {
     "dev": "pnpm --parallel --filter web --filter studio dev",
