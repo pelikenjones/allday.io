@@ -126,7 +126,6 @@ export type Gallery = {
 export type FormContact = {
   _type: "formContact"
   text?: string
-  redirectLocation?: Slug
   sidebarText?: RichText
 }
 
@@ -324,11 +323,8 @@ export type HeadingBlock = {
 export type GlobalSeo = {
   _type: "globalSeo"
   title?: string
-  titleBase?: string
   description?: string
-  keywords?: Array<string>
   lang?: string
-  baseUrl?: string
   image?: {
     asset?: SanityImageAssetReference
     media?: unknown
@@ -401,6 +397,7 @@ export type CaseStudy = {
   _createdAt: string
   _updatedAt: string
   _rev: string
+  orderRank?: string
   title?: string
   slug?: Slug
   projectType?: string
@@ -866,7 +863,6 @@ export type HomePageQueryResult = {
         _key: string
         _type: "formContact"
         text?: string
-        redirectLocation?: Slug
         sidebarText: Array<
           | {
               children?: Array<{
@@ -1684,7 +1680,6 @@ export type PageQueryResult =
             _key: string
             _type: "formContact"
             text?: string
-            redirectLocation?: Slug
             sidebarText: Array<
               | {
                   children?: Array<{
@@ -2520,7 +2515,6 @@ export type PageQueryResult =
             _key: string
             _type: "formContact"
             text?: string
-            redirectLocation?: Slug
             sidebarText: Array<
               | {
                   children?: Array<{
@@ -3356,7 +3350,6 @@ export type PageQueryResult =
             _key: string
             _type: "formContact"
             text?: string
-            redirectLocation?: Slug
             sidebarText: Array<
               | {
                   children?: Array<{
@@ -4054,19 +4047,19 @@ export type SitemapQueryResult = Array<{
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: projectPaginationQuery
-// Query: {    "previous": *[_type == "caseStudy" && slug.current == $previousSlug][0]{      title,      "color": color.hex,        "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  )    },    "next": *[_type == "caseStudy" && slug.current == $nextSlug][0]{      title,      "color": color.hex,        "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  )    }  }
+// Query: *[_type == "caseStudy" && slug.current == $slug][0]{    "previous": *[      _type == "caseStudy" && defined(slug.current) && orderRank < ^.orderRank    ] | order(orderRank desc)[0]{      title,      "color": color.hex,        "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  )    },    "next": *[      _type == "caseStudy" && defined(slug.current) && orderRank > ^.orderRank    ] | order(orderRank asc)[0]{      title,      "color": color.hex,        "href": select(    _id == *[_id == "siteSettings"][0].homePage._ref => "/",    "/" + slug.current + "/"  )    }  }
 export type ProjectPaginationQueryResult = {
   previous: {
     title: string | null
     color: string | null
-    href: string | "/" | null
+    href: string | "/"
   } | null
   next: {
     title: string | null
     color: string | null
-    href: string | "/" | null
+    href: string | "/"
   } | null
-}
+} | null
 
 // Query TypeMap
 declare global {
@@ -4077,7 +4070,7 @@ declare global {
     '\n  *[_type in ["page", "service", "caseStudy"] && slug.current == $slug][0]{\n    \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  seo{\n    title,\n    description,\n    keywords,\n    index,\n    follow,\n    image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      isOpaque,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n  },\n  _type == "caseStudy" => {\n    "color": color.hex\n  },\n  blocks[]{\n    \n  ...,\n  _type == "heroHome" => {\n    text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n},\n    imageLeft{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      isOpaque,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n },\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "heroBasic" => {\n    text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n},\n    image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      isOpaque,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n  },\n  _type == "banner1" => {\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "banner2" => {\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "servicesBlock" => {\n    services[]->{\n      _id,\n      title,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n,\n      image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      isOpaque,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n    },\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "caseStudiesBlock" => {\n    caseStudies[]->{\n      _id,\n      title,\n      projectType,\n      excerpt,\n      "color": color.hex,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n,\n      image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      isOpaque,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n    },\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "reviewsBlock" => {\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "gallery" => {\n    image[]{ _key, \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      isOpaque,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n  },\n  _type == "twoPanelText" => {\n    leftText[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n},\n    rightText[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n}\n  },\n  _type == "textBlockWithImage" => {\n    text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n},\n    image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      isOpaque,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n }\n  },\n  _type == "textBlockQuarters" => {\n    text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n}\n  },\n  _type == "logoGrid" => {\n    logos[]{\n      ...,\n      image{ \n  asset->{\n    _id,\n    metadata {\n      lqip,\n      isOpaque,\n      dimensions { width, height }\n    }\n  },\n  crop,\n  hotspot,\n  alt\n, "isSvg": asset->mimeType == "image/svg+xml" }\n    },\n    button{ \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "buttonsBlock" => {\n    buttons[]{ _key, \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n  },\n  _type == "formContact" => {\n    sidebarText[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n}\n  },\n  _type == "steps" => {\n    steps[]{\n      ...,\n      text[]{\n  ...,\n  _type == "button" => { \n  text,\n  link->{ \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n },\n  url,\n  openNew,\n  color,\n  isGhost,\n  isOnDark\n }\n}\n    }\n  }\n\n  }\n\n  }\n': PageQueryResult
     '\n  *[\n    _type in ["page", "service", "caseStudy"]\n    && defined(slug.current)\n    && _id != *[_id == "siteSettings"][0].homePage._ref\n  ].slug.current\n': PathsQueryResult
     '\n  *[_type in ["page", "service", "caseStudy"] && defined(slug.current)]{\n    \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n,\n    _updatedAt\n  }\n': SitemapQueryResult
-    '\n  {\n    "previous": *[_type == "caseStudy" && slug.current == $previousSlug][0]{\n      title,\n      "color": color.hex,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n\n    },\n    "next": *[_type == "caseStudy" && slug.current == $nextSlug][0]{\n      title,\n      "color": color.hex,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n\n    }\n  }\n': ProjectPaginationQueryResult
+    '\n  *[_type == "caseStudy" && slug.current == $slug][0]{\n    "previous": *[\n      _type == "caseStudy" && defined(slug.current) && orderRank < ^.orderRank\n    ] | order(orderRank desc)[0]{\n      title,\n      "color": color.hex,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n\n    },\n    "next": *[\n      _type == "caseStudy" && defined(slug.current) && orderRank > ^.orderRank\n    ] | order(orderRank asc)[0]{\n      title,\n      "color": color.hex,\n      \n  "href": select(\n    _id == *[_id == "siteSettings"][0].homePage._ref => "/",\n    "/" + slug.current + "/"\n  )\n\n    }\n  }\n': ProjectPaginationQueryResult
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

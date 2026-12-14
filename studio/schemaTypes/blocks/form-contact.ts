@@ -13,14 +13,6 @@ export const formContact = defineType({
       description: "Shown above the form.",
     }),
     defineField({
-      name: "redirectLocation",
-      title: "Redirect after sending",
-      type: "slug",
-      deprecated: {
-        reason: "Not used. The form shows a message in place instead.",
-      },
-    }),
-    defineField({
       name: "sidebarText",
       type: "richText",
       description: "The sidebar is hidden when this is empty.",
