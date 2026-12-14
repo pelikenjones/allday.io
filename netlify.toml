@@ -6,6 +6,10 @@
 [build.environment]
   NODE_VERSION = "24"
 
+# Netlify only adds its Next.js adapter by itself to newly created projects.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
 [[headers]]
   for = "/sw.js"
   [headers.values]
