@@ -28,9 +28,12 @@ export const caseStudiesBlock = defineType({
     defineField({
       name: "caseStudies",
       type: "array",
+      description:
+        "Which case studies to show. They appear in the order of the Case studies list, where they can be dragged.",
       of: [
         defineArrayMember({ type: "reference", to: [{ type: "caseStudy" }] }),
       ],
+      options: { sortable: false },
       validation: (rule) => rule.unique(),
     }),
     defineField({ name: "button", type: "button" }),

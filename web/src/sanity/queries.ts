@@ -66,7 +66,8 @@ const blockFields = /* groq */ `
     button{ ${buttonFields} }
   },
   _type == "caseStudiesBlock" => {
-    caseStudies[]->{
+    // The block picks which case studies show; the studio's list orders them.
+    "caseStudies": caseStudies[]-> | order(orderRank asc) {
       _id,
       title,
       projectType,
