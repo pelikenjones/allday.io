@@ -27,10 +27,14 @@ export default defineConfig({
   ],
   schema: { types: schemaTypes },
   document: {
-    // Registering the singleton removes its create and duplicate options;
-    // delete has to go separately.
+    // Registering the singleton removes its create and duplicate options.
+    // Delete and unpublish have to go separately: the site needs the settings.
     singletons: ["siteSettings"],
     actions: (prev, { singleton }) =>
-      singleton ? prev.filter(({ action }) => action !== "delete") : prev,
+      singleton
+        ? prev.filter(
+            ({ action }) => action !== "delete" && action !== "unpublish"
+          )
+        : prev,
   },
 })
