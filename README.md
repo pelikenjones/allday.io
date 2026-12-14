@@ -35,14 +35,14 @@ Everything has a default, so the site runs without any of these. To change one, 
 
 | Variable                        | Used by | Default                 | What it does                                                                  |
 | ------------------------------- | ------- | ----------------------- | ----------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SANITY_DATASET`    | web     | `next`                  | Dataset the site reads                                                        |
+| `NEXT_PUBLIC_SANITY_DATASET`    | web     | `production`            | Dataset the site reads                                                        |
 | `NEXT_PUBLIC_SITE_URL`          | web     | `https://allday.io`     | Address used in canonical links, the sitemap and share images                 |
 | `NEXT_PUBLIC_SANITY_STUDIO_URL` | web     | `http://localhost:3333` | Where edit links point in draft mode                                          |
 | `SANITY_API_READ_TOKEN`         | web     | none                    | Viewer token for draft mode. Only reaches the browser in a draft mode session |
-| `SANITY_STUDIO_DATASET`         | studio  | `next`                  | Dataset the studio edits                                                      |
+| `SANITY_STUDIO_DATASET`         | studio  | `production`            | Dataset the studio edits                                                      |
 | `SANITY_STUDIO_PREVIEW_URL`     | studio  | `http://localhost:3000` | Site the Presentation tool loads                                              |
 
-The Sanity project is `rgyn2yg6`. The datasets are public-read.
+The Sanity project is `rgyn2yg6`. The dataset is public-read.
 
 ## Draft mode
 
@@ -50,14 +50,14 @@ The studio's Presentation tool shows unpublished changes on the site and makes t
 
 ## Content migration
 
-The content model changed with the move, and Sanity can't change a document's type in place, so the old content is exported, rewritten and imported into a new dataset:
+The content model changed with the move, and Sanity can't change a document's type in place, so the old content was exported, rewritten and imported into a new dataset. The script is kept for reference:
 
 ```sh
 cd studio
 pnpm exec sanity dataset export production ../export.tar.gz
 # unpack it, then
 pnpm migrate:export <export>/data.ndjson <out>/data.ndjson [<older export>/data.ndjson]
-pnpm exec sanity dataset import <out> <dataset> --replace
+pnpm exec sanity dataset import <out>.tar.gz --dataset <dataset>
 ```
 
 `studio/migrations/migrate-export.ts` says what the optional third argument is for.

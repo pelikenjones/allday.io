@@ -11,7 +11,7 @@ export default defineConfig({
   name: "default",
   title: "AllDay",
   projectId: "rgyn2yg6",
-  dataset: process.env.SANITY_STUDIO_DATASET || "next",
+  dataset: process.env.SANITY_STUDIO_DATASET || "production",
   plugins: [
     structureTool({ structure }),
     presentationTool({
