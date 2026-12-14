@@ -187,14 +187,19 @@ export const sitemapQuery = defineQuery(`
   }
 `)
 
+// The case studies either side of this one, in the order set in the studio.
 export const projectPaginationQuery = defineQuery(`
-  {
-    "previous": *[_type == "caseStudy" && slug.current == $previousSlug][0]{
+  *[_type == "caseStudy" && slug.current == $slug][0]{
+    "previous": *[
+      _type == "caseStudy" && defined(slug.current) && orderRank < ^.orderRank
+    ] | order(orderRank desc)[0]{
       title,
       "color": color.hex,
       ${href}
     },
-    "next": *[_type == "caseStudy" && slug.current == $nextSlug][0]{
+    "next": *[
+      _type == "caseStudy" && defined(slug.current) && orderRank > ^.orderRank
+    ] | order(orderRank asc)[0]{
       title,
       "color": color.hex,
       ${href}

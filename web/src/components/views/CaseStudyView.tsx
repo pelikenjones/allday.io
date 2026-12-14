@@ -3,7 +3,6 @@ import type { Block } from "@/components/blocks/types"
 import { ColorWrap } from "@/components/elements/ColorWrap"
 import { Wrapper } from "@/components/elements/Wrapper"
 import { sanityFetch } from "@/sanity/live"
-import { projectNeighbours } from "@/sanity/projectOrder"
 import { projectPaginationQuery } from "@/sanity/queries"
 import { Pagination } from "./Pagination"
 
@@ -21,7 +20,7 @@ export async function CaseStudyView({
 }: CaseStudyViewProps) {
   const { data: pagination } = await sanityFetch({
     query: projectPaginationQuery,
-    params: projectNeighbours(slug),
+    params: { slug },
     stega: false,
   })
 
@@ -29,7 +28,10 @@ export async function CaseStudyView({
     <Wrapper hasGrid noSpace>
       <ColorWrap color={color}>
         <PageBuilder blocks={blocks} skip={["steps"]} />
-        <Pagination previous={pagination.previous} next={pagination.next} />
+        <Pagination
+          previous={pagination?.previous ?? null}
+          next={pagination?.next ?? null}
+        />
       </ColorWrap>
     </Wrapper>
   )

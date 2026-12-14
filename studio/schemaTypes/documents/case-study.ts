@@ -1,6 +1,10 @@
 import { defineField, defineType } from "sanity"
 import { CaseIcon } from "@sanity/icons/Case"
 import {
+  orderRankField,
+  orderRankOrdering,
+} from "@sanity/orderable-document-list"
+import {
   blocksField,
   pageGroups,
   pathField,
@@ -13,7 +17,11 @@ export const caseStudy = defineType({
   type: "document",
   icon: CaseIcon,
   groups: pageGroups,
+  // Set by dragging in the Case studies list. Decides which case study the
+  // previous and next links on a case study page lead to.
+  orderings: [orderRankOrdering],
   fields: [
+    orderRankField({ type: "caseStudy" }),
     titleField,
     pathField("work"),
     defineField({
