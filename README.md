@@ -2,7 +2,7 @@
 
 Source for [allday.io](https://allday.io): a Next.js site with content in Sanity.
 
-The site is being moved from Gatsby 2 and Sanity Studio v2 to Next.js 16 and Sanity Studio 7. This is the `next` branch, which holds the rebuild. It isn't live yet; `master` still has the Gatsby site.
+The site ran on Gatsby 2 and Sanity Studio v2 until December 2026, when it was rebuilt on Next.js 16 and Sanity Studio 7.
 
 ## Layout
 
@@ -68,4 +68,9 @@ Netlify builds the repository and deploys the `web` app with its Next.js adapter
 
 Old URLs are redirected in `web/public/_redirects`. `web/public/sw.js` removes the service worker the Gatsby site installed.
 
-The studio is deployed separately with `sanity deploy`.
+The studio is deployed separately to [allday.sanity.studio](https://allday.sanity.studio). `SANITY_STUDIO_PREVIEW_URL` is read at build time, so set it when deploying:
+
+```sh
+cd studio
+SANITY_STUDIO_PREVIEW_URL=https://allday.io pnpm exec sanity deploy
+```

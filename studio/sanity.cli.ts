@@ -5,6 +5,9 @@ export default defineCliConfig({
     projectId: "rgyn2yg6",
     dataset: process.env.SANITY_STUDIO_DATASET || "next",
   },
+  deployment: {
+    appId: "ad3f65e6ba1675ece48724fd",
+  },
   typegen: {
     path: "../web/src/**/*.{ts,tsx}",
     schema: "./schema.json",
