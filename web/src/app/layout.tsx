@@ -18,10 +18,26 @@ import { buildMetadata } from "@/sanity/seo"
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
   variable: "--font-poppins",
   // Characters Poppins lacks, like →, fell back to plain sans-serif on the
   // old site, not to a resized Arial
+  adjustFontFallback: false,
+})
+
+// Italic is only ever the reviews block: the quote mark at 700 and the cite
+// line at 300, which has no face of its own and lands on 400. Split out so it
+// can skip the preload -- the four italic faces were ~34KB of high priority
+// fetched ahead of the hero image on every page, for glyphs most pages never
+// draw. Nothing styles text at 500 or 600 italic, so those two faces are gone.
+// Both calls name the same family, so `font-style: italic` keeps resolving to
+// the real face and no CSS has to point at this variable; it is here so the
+// @font-face rules are bundled, and the browser fetches them on first use.
+const poppinsItalic = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["italic"],
+  variable: "--font-poppins-italic",
+  preload: false,
   adjustFontFallback: false,
 })
 
@@ -50,7 +66,10 @@ export default async function RootLayout({
   const { isEnabled: isDraftMode } = await draftMode()
 
   return (
-    <html lang={settings?.globalSeo?.lang ?? "en"} className={poppins.variable}>
+    <html
+      lang={settings?.globalSeo?.lang ?? "en"}
+      className={`${poppins.variable} ${poppinsItalic.variable}`}
+    >
       <body>
         <SiteLayout>{children}</SiteLayout>
         <SanityLive />
