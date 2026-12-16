@@ -11,9 +11,7 @@
   background-color: rgb(254 254 254 / 0.9);
 
   &[open] {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
   }
 
   &::backdrop {
@@ -25,11 +23,59 @@
   overflow: hidden;
 }
 
+/* The whole viewport; in zoomed mode it is what scrolls, so the page
+   behind stays put */
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Fit mode: as big as the viewport allows while fully visible. The <img>
+   box spans the stage and the picture is contained inside it. */
 .picture {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100vh;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+
+.zoomIn {
+  cursor: zoom-in;
+}
+
+.zoomOut {
+  cursor: zoom-out;
+}
+
+/* Zoomed mode: the picture is laid out at its natural pixel size and the
+   stage scrolls. The canvas grows to the picture when it is bigger than
+   the stage, and centres it when it is smaller. */
+.zoomed {
+  overflow: auto;
+
+  & .canvas {
+    width: max-content;
+    height: auto;
+    min-width: 100%;
+    min-height: 100%;
+  }
+
+  & .picture {
+    flex: none;
+    object-fit: fill;
+  }
 }
 
 .header,
@@ -41,12 +87,23 @@
   display: flex;
   justify-content: space-between;
   padding: 20px;
-  background-color: var(--white);
+  /* The bars sit over the picture, so clicks pass through to it */
+  pointer-events: none;
+
+  & > span {
+    pointer-events: auto;
+  }
 }
 
 .header {
   top: 0;
   justify-content: flex-end;
+
+  & > span {
+    display: inline-flex;
+    border-radius: 22px;
+    background-color: rgb(254 254 254 / 0.8);
+  }
 }
 
 .footer {
@@ -54,6 +111,12 @@
   justify-content: flex-end;
   font-size: 13px;
   color: rgb(2 22 30 / 0.7);
+
+  & > span {
+    padding: 4px 10px;
+    border-radius: 12px;
+    background-color: rgb(254 254 254 / 0.8);
+  }
 
   /* react-images' own small-screen padding, which the old override kept */
   @media (max-width: 769px) {

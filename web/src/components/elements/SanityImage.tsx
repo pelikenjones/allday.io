@@ -24,7 +24,7 @@ type SanityImageProps = Omit<ImageProps, "src" | "alt" | "width" | "height"> & {
 
 // Size of the image once the editor's crop is applied, and where the hotspot
 // lands inside it.
-function geometry({ asset, crop, hotspot }: SanityImageData) {
+export function imageGeometry({ asset, crop, hotspot }: SanityImageData) {
   const width = asset?.metadata?.dimensions?.width ?? 0
   const height = asset?.metadata?.dimensions?.height ?? 0
   const { top = 0, bottom = 0, left = 0, right = 0 } = crop ?? {}
@@ -49,7 +49,7 @@ export function SanityImage({
 }: SanityImageProps) {
   if (!image.asset) return null
 
-  const { width, height, position } = geometry(image)
+  const { width, height, position } = imageGeometry(image)
   // A blurred preview shows through the clear parts of a transparent image
   // until it loads, so only opaque images get one. Eager images sit at the
   // top of the page and arrive too fast for it to be more than a flicker.

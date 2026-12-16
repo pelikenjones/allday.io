@@ -2,11 +2,11 @@ import { stegaClean } from "next-sanity"
 import { Container } from "@/components/elements/Container"
 import { H1, SubHeading } from "@/components/elements/Heading"
 import { RichText } from "@/components/elements/RichText"
-import { SanityImage } from "@/components/elements/SanityImage"
 import { Wrapper } from "@/components/elements/Wrapper"
 import { cn } from "@/lib/cn"
 import type { BlockProps } from "../types"
 import styles from "./HeroBasic.module.css"
+import { HeroImageButton } from "./HeroImageButton"
 
 export function HeroBasic({
   headingBlock,
@@ -40,26 +40,22 @@ export function HeroBasic({
   function heroImage(className?: string, aspectRatio?: string) {
     if (!image?.asset) return null
     const { width, height } = image.asset.metadata?.dimensions ?? {}
+    const isSide = imagePosition === "left" || imagePosition === "right"
+    const alt = image.alt ? stegaClean(image.alt) : ""
 
     return (
-      <div
+      <HeroImageButton
+        image={image}
+        label={alt ? `View image: ${alt}` : "View image"}
         className={cn(styles.image, className)}
         style={{ aspectRatio: aspectRatio ?? `${width ?? 1} / ${height ?? 1}` }}
-      >
-        {/* Under 62em the half-width column is tall, so the covering image
-            is shown wider than the column */}
-        <SanityImage
-          image={image}
-          fill
-          sizes={
-            imagePosition === "left" || imagePosition === "right"
-              ? "(min-width: 62em) 50vw, 100vw"
-              : "100vw"
-          }
-          loading="eager"
-          fetchPriority="high"
-        />
-      </div>
+        // Beside the copy the picture is shown whole inside its half, so it
+        // is never wider than the column
+        sizes={isSide ? "(min-width: 48em) 50vw, 100vw" : "100vw"}
+        // A contained picture sits in the middle of its column; the
+        // hotspot only matters when the picture is cropped
+        imageStyle={isSide ? { objectPosition: "center" } : undefined}
+      />
     )
   }
 

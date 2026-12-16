@@ -56,6 +56,17 @@
   }
 }
 
+/* Opens the lightbox; fills the image box so nothing moves */
+.imageButton {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
 .fullSpanImage {
   height: 80vh;
   margin-top: var(--space-base);
@@ -120,8 +131,26 @@
   & .sideImage {
     min-height: 100%;
 
+    /* Beside the copy the whole picture shows, centred in its half, rather
+       than being cropped at the sides when the copy is taller than it. The
+       same vertical padding as the copy keeps it off the hero's edges when
+       the copy is shorter. */
     @media (min-width: 48em) {
+      box-sizing: content-box;
       width: 50vw;
+      padding-block: var(--space-base);
+
+      & .imageButton {
+        position: relative;
+      }
+
+      & img {
+        object-fit: contain;
+      }
+    }
+
+    @media (min-width: 62em) {
+      padding-block: var(--section-s);
     }
   }
 }
